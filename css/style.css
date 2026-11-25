@@ -1,13 +1,7 @@
 @charset "utf-8";
-body {
-  font-family: "Pretendard";
-  background-color: #fff;
-  color: var(--gray-800EGH);
-  min-height: 100vh;
-}
-
 .wrap {
   width: 100%;
+  background-color: #fff;
   margin: 0 auto;
 }
 

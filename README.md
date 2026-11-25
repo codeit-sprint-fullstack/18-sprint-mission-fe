@@ -6,12 +6,12 @@ HTML과 CSS를 활용해 웹 페이지를 마크업하고 스타일링한 첫 �
 
 ### 폴더 구조
 
-sprint-01/
-├── index.html
-├── html/
-│ └── login.html
-├── css/
-│ └── reset.css
-│ └── style.css
-│ └── font.css
-└── image/
+sprint-01/ <br>
+├── index.html<br>
+├── html/<br>
+│ └── login.html<br>
+├── css/<br>
+│ └── reset.css<br>
+│ └── style.css<br>
+│ └── font.css<br>
+└── image/<br>
