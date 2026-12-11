@@ -1,5 +1,5 @@
-import { BASE_URL } from "./ArticleService";
-import { request } from "./api.js";
+import { BASE_URL, request } from "../api.js";
+
 // Product API 관련 함수
 // async/await 을 이용하여 비동기 처리, try/catch 를 이용하여 오류 처리
 
@@ -21,14 +21,7 @@ export async function getProductList({
 }
 // GET
 export async function getProduct(id) {
-  try {
-    const res = await fetch(`${BASE_URL}/products/${id}`);
-    if (!res.ok) throw new Error(`Http 에러 발생!: 상태코드 ${res.status}`);
-    return await res.json();
-  } catch (error) {
-    console.error(error.message);
-    throw error;
-  }
+  return await request(`/products/${id}`);
 }
 // POST - request body에 name, description, price, tags, images 를 포함
 export async function createProduct({

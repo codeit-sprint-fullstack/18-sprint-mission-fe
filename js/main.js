@@ -23,9 +23,6 @@ async function runArticleTest() {
       image: "https://example.com/a.png",
     });
 
-    const list = await getArticleList({ page: 1, pageSize: 3 });
-    console.log("Article 목록:", list);
-
     console.log("Article 등록:", created);
 
     const one = await getArticle(created.id);
@@ -36,6 +33,9 @@ async function runArticleTest() {
 
     const result = await deleteArticle(created.id);
     console.log("Article 삭제:", result);
+
+    const list = await getArticleList({ page: 1, pageSize: 3 });
+    console.log("Article 목록:", list);
   } catch (error) {
     console.error("Article 테스트 중 오류:", error.message);
   }
