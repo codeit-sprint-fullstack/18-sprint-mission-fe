@@ -9,14 +9,13 @@ function getArticleList({ page = 1, pageSize = 10, keyword = "" } = {}) {
       if (!res.ok) throw new Error(`Http 에러 발생!: 상태코드 ${res.status}`);
       return res.json();
     })
-
     .catch((error) => {
       console.error(error.message);
     });
 }
 
-function getArticle() {
-  return fetch(`${BASE_URL}/articles`)
+function getArticle(id) {
+  return fetch(`${BASE_URL}/articles/${id}`)
     .then((res) => {
       if (!res.ok) throw new Error(`Http 에러 발생!: 상태코드 ${res.status}`);
       return res.json();
@@ -27,7 +26,7 @@ function getArticle() {
 }
 
 // POST - request body에 title, content, image 를 포함
-function createArticle() {
+function createArticle({ title, content, image }) {
   return fetch(`${BASE_URL}/articles`, {
     method: "POST",
     headers: {
@@ -45,8 +44,8 @@ function createArticle() {
 }
 
 // PATCH
-function patchArticle() {
-  return fetch(`${BASE_URL}/articles`, {
+function patchArticle(id) {
+  return fetch(`${BASE_URL}/articles/${id}`, {
     method: "PATCH",
     headers: {
       "Content-Type": "application/json",
@@ -63,12 +62,13 @@ function patchArticle() {
 }
 
 // DELETE
-function deleteArticle() {
-  return fetch(`${BASE_URL}/articles`, {
+function deleteArticle(id) {
+  return fetch(`${BASE_URL}/articles/${id}`, {
     method: "DELETE",
   })
     .then((res) => {
       if (!res.ok) throw new Error(`Http 에러 발생!: 상태코드 ${res.status}`);
+      return res.status === 204 ? null : res.json();
     })
     .catch((error) => {
       console.error(error.message);

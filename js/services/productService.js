@@ -1,11 +1,67 @@
 // Product API 관련 함수
+// async/await 을 이용하여 비동기 처리, try/catch 를 이용하여 오류 처리
+const BASE_URL = "https://panda-market-api-crud.vercel.app";
 // GET - getProductList() - page, pageSize, keyword 쿼리 파라미터 이용
-
-function getProductList() {}
-function getProduct() {}
-// POST - [ ] request body에 name, description, price, tags, images 를 포함
-function createProduct() {}
+async function getProductList({ page = 1, pageSize = 10, keyword = "" } = {}) {
+  const query = new URLSearchParams({ page, pageSize, keyword });
+  try {
+    const res = await fetch(`${BASE_URL}/products?${query}`);
+    if (!res.ok) throw new Error(`Http 에러 발생!: 상태코드 ${res.status}`);
+    return await res.json();
+  } catch (error) {
+    console.error(error.message);
+  }
+}
+async function getProduct(id) {
+  try {
+    const res = await fetch(`${BASE_URL}/products${id}`);
+    if (!res.ok) throw new Error(`Http 에러 발생!: 상태코드 ${res.status}`);
+    return await res.json();
+  } catch (error) {
+    console.error(error.message);
+  }
+}
+// POST - request body에 name, description, price, tags, images 를 포함
+async function createProduct({ name, description, price, tags, images }) {
+  try {
+    const res = await fetch(`${BASE_URL}/products`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ name, description, price, tags, images }),
+    });
+    if (!res.ok) throw new Error(`Http 에러 발생!: 상태코드 ${res.status}`);
+    return await res.json();
+  } catch (error) {
+    console.error(error.message);
+  }
+}
 // PATCH
-function patchProduct() {}
+async function patchProduct(id) {
+  try {
+    const res = await fetch(`${BASE_URL}/products/${id}`, {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(),
+    });
+    if (!res.ok) throw new Error(`Http 에러 발생!: 상태코드 ${res.status}`);
+    return await res.json();
+  } catch (error) {
+    console.error(error.message);
+  }
+}
 // DELETE
-function deleteProduct() {}
+async function deleteProduct(id) {
+  try {
+    const res = await fetch(`${BASE_URL}/products/${id}`, {
+      method: "DELETE",
+    });
+    if (!res.ok) throw new Error(`Http 에러 발생!: 상태코드 ${res.status}`);
+    return res.status === 204 ? null : await res.json();
+  } catch (error) {
+    console.error(error.message);
+  }
+}
