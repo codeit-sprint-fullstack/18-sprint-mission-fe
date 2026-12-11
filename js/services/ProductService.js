@@ -1,6 +1,8 @@
+import { BASE_URL } from "./ArticleService";
+import { request } from "./api.js";
 // Product API 관련 함수
 // async/await 을 이용하여 비동기 처리, try/catch 를 이용하여 오류 처리
-const BASE_URL = "https://panda-market-api-crud.vercel.app";
+
 // GET - getProductList() - page, pageSize, keyword 쿼리 파라미터 이용
 export async function getProductList({
   page = 1,

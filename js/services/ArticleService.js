@@ -1,5 +1,7 @@
+import { request } from "../api";
 // Article API 관련 함수
-// .then() 메서드를 이용하여 비동기 처리 /.catch() 를 이용하여 오류 처리 -> async 로 수정
+// .then() 메서드를 이용하여 비동기 처리 /.catch() 를 이용하여 오류 처리 -> async 로 수정 -> 리팩터링
+
 export const BASE_URL = "https://panda-market-api-crud.vercel.app";
 // GET -  getArticleList(): page, pageSize, keyword 쿼리 파라미터 이용
 // export function getArticleList({ page = 1, pageSize = 10, keyword = "" } = {}) {
@@ -13,6 +15,7 @@ export const BASE_URL = "https://panda-market-api-crud.vercel.app";
 //       console.error(error.message);
 //     });
 // }
+
 export async function getArticleList({
   page = 1,
   pageSize = 10,
