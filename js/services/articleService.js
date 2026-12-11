@@ -1,8 +1,8 @@
 // Article API 관련 함수
 // .then() 메서드를 이용하여 비동기 처리 /.catch() 를 이용하여 오류 처리
-const BASE_URL = "https://panda-market-api-crud.vercel.app";
+export const BASE_URL = "https://panda-market-api-crud.vercel.app";
 // GET -  getArticleList(): page, pageSize, keyword 쿼리 파라미터 이용
-function getArticleList({ page = 1, pageSize = 10, keyword = "" } = {}) {
+export function getArticleList({ page = 1, pageSize = 10, keyword = "" } = {}) {
   const query = new URLSearchParams({ page, pageSize, keyword });
   return fetch(`${BASE_URL}/articles?${query}`)
     .then((res) => {
@@ -14,7 +14,7 @@ function getArticleList({ page = 1, pageSize = 10, keyword = "" } = {}) {
     });
 }
 
-function getArticle(id) {
+export function getArticle(id) {
   return fetch(`${BASE_URL}/articles/${id}`)
     .then((res) => {
       if (!res.ok) throw new Error(`Http 에러 발생!: 상태코드 ${res.status}`);
@@ -26,7 +26,7 @@ function getArticle(id) {
 }
 
 // POST - request body에 title, content, image 를 포함
-function createArticle({ title, content, image }) {
+export function createArticle({ title, content, image }) {
   return fetch(`${BASE_URL}/articles`, {
     method: "POST",
     headers: {
@@ -44,7 +44,7 @@ function createArticle({ title, content, image }) {
 }
 
 // PATCH
-function patchArticle(id) {
+export function patchArticle(id) {
   return fetch(`${BASE_URL}/articles/${id}`, {
     method: "PATCH",
     headers: {
@@ -62,7 +62,7 @@ function patchArticle(id) {
 }
 
 // DELETE
-function deleteArticle(id) {
+export function deleteArticle(id) {
   return fetch(`${BASE_URL}/articles/${id}`, {
     method: "DELETE",
   })

@@ -2,7 +2,11 @@
 // async/await 을 이용하여 비동기 처리, try/catch 를 이용하여 오류 처리
 const BASE_URL = "https://panda-market-api-crud.vercel.app";
 // GET - getProductList() - page, pageSize, keyword 쿼리 파라미터 이용
-async function getProductList({ page = 1, pageSize = 10, keyword = "" } = {}) {
+export async function getProductList({
+  page = 1,
+  pageSize = 10,
+  keyword = "",
+} = {}) {
   const query = new URLSearchParams({ page, pageSize, keyword });
   try {
     const res = await fetch(`${BASE_URL}/products?${query}`);
@@ -12,7 +16,7 @@ async function getProductList({ page = 1, pageSize = 10, keyword = "" } = {}) {
     console.error(error.message);
   }
 }
-async function getProduct(id) {
+export async function getProduct(id) {
   try {
     const res = await fetch(`${BASE_URL}/products${id}`);
     if (!res.ok) throw new Error(`Http 에러 발생!: 상태코드 ${res.status}`);
@@ -22,7 +26,13 @@ async function getProduct(id) {
   }
 }
 // POST - request body에 name, description, price, tags, images 를 포함
-async function createProduct({ name, description, price, tags, images }) {
+export async function createProduct({
+  name,
+  description,
+  price,
+  tags,
+  images,
+}) {
   try {
     const res = await fetch(`${BASE_URL}/products`, {
       method: "POST",
@@ -38,7 +48,7 @@ async function createProduct({ name, description, price, tags, images }) {
   }
 }
 // PATCH
-async function patchProduct(id) {
+export async function patchProduct(id) {
   try {
     const res = await fetch(`${BASE_URL}/products/${id}`, {
       method: "PATCH",
@@ -54,7 +64,7 @@ async function patchProduct(id) {
   }
 }
 // DELETE
-async function deleteProduct(id) {
+export async function deleteProduct(id) {
   try {
     const res = await fetch(`${BASE_URL}/products/${id}`, {
       method: "DELETE",
