@@ -2,7 +2,11 @@
 export const BASE_URL = "https://panda-market-api-crud.vercel.app";
 // API
 export const api = {
-  get: async (path) => request(path),
+  get: async (path, params = {}) => {
+    const query = new URLSearchParams(params).toString();
+    const url = query ? `${path}?${query}` : `${path}`;
+    return request(url);
+  },
   post: async (path, data) =>
     request(path, {
       method: "POST",
@@ -25,11 +29,11 @@ export const api = {
 };
 
 // 공통 try-catch
-export const request = async (path) => {
+export const request = async (path, options) => {
   try {
-    const res = await fetch(`${BASE_URL}${path}`);
+    const res = await fetch(`${BASE_URL}${path}`, options);
     if (!res.ok) throw new Error(`Http 에러 발생!: 상태코드 ${res.status}`);
-    return await res.json();
+    return res.status === 204 ? null : await res.json();
   } catch (error) {
     console.error(error.message);
     throw error;
