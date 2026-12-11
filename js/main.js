@@ -13,7 +13,7 @@ import {
   deleteProduct,
 } from "./services/ProductService.js";
 
-/* articleService 함수 await 확인 */
+/* articleService 함수 await 확인 테스트 */
 
 async function runArticleTest() {
   try {
@@ -43,7 +43,7 @@ async function runArticleTest() {
 
 runArticleTest();
 
-/* ProductService 함수 .then() 확인 */
+/* ProductService 함수 .then() 확인 테스트 */
 let productId;
 createProduct({
   name: "테스트 상품",
