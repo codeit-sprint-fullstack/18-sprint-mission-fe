@@ -22,6 +22,7 @@ body {
   color: var(--gray-800);
   min-height: 100vh;
 }
+
 html,
 body,
 div,
@@ -146,7 +147,7 @@ table {
 }
 
 button {
-  border: none;
+  all: unset;
   cursor: pointer;
 }
 
