@@ -61,13 +61,14 @@ main {
   padding: 1rem 1.5rem;
 
   background-color: var(--gray-100);
-  border: none;
+  border: 1px solid transparent;
   border-radius: 0.75rem;
 
   font-size: 1rem;
   font-style: normal;
   font-weight: 400;
   line-height: 1.5rem;
+  outline: none;
 }
 .input-field::placeholder {
   color: var(--gray-400);
@@ -77,7 +78,7 @@ main {
   line-height: 1.625rem;
 }
 .input-field:focus {
-  outline-color: var(--primary-100);
+  border-color: var(--primary-100);
 }
 
 .password-eye {
@@ -145,6 +146,7 @@ main {
   display: flex;
   width: 2.625rem;
   height: 2.625rem;
+  cursor: pointer;
 }
 
 .auth-link-container {
@@ -160,4 +162,5 @@ main {
 .auth-link {
   color: var(--primary-100);
   line-height: 1.625rem;
+  cursor: pointer;
 }
