@@ -14,15 +14,18 @@ export async function getProductList({
     return await res.json();
   } catch (error) {
     console.error(error.message);
+    throw error;
   }
 }
+// GET
 export async function getProduct(id) {
   try {
-    const res = await fetch(`${BASE_URL}/products${id}`);
+    const res = await fetch(`${BASE_URL}/products/${id}`);
     if (!res.ok) throw new Error(`Http 에러 발생!: 상태코드 ${res.status}`);
     return await res.json();
   } catch (error) {
     console.error(error.message);
+    throw error;
   }
 }
 // POST - request body에 name, description, price, tags, images 를 포함
@@ -45,22 +48,24 @@ export async function createProduct({
     return await res.json();
   } catch (error) {
     console.error(error.message);
+    throw error;
   }
 }
 // PATCH
-export async function patchProduct(id) {
+export async function patchProduct(id, productData) {
   try {
     const res = await fetch(`${BASE_URL}/products/${id}`, {
       method: "PATCH",
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify(),
+      body: JSON.stringify(productData),
     });
     if (!res.ok) throw new Error(`Http 에러 발생!: 상태코드 ${res.status}`);
     return await res.json();
   } catch (error) {
     console.error(error.message);
+    throw error;
   }
 }
 // DELETE
@@ -73,5 +78,6 @@ export async function deleteProduct(id) {
     return res.status === 204 ? null : await res.json();
   } catch (error) {
     console.error(error.message);
+    throw error;
   }
 }
