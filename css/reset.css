@@ -17,6 +17,12 @@
 * {
   box-sizing: border-box;
 }
+body {
+  font-family: "Pretendard";
+  color: var(--gray-800);
+  min-height: 100vh;
+}
+
 html,
 body,
 div,
@@ -141,7 +147,7 @@ table {
 }
 
 button {
-  border: none;
+  all: unset;
   cursor: pointer;
 }
 
