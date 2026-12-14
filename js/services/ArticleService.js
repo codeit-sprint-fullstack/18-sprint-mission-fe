@@ -1,4 +1,4 @@
-import { BASE_URL } from "../api.js";
+import { requestWithThen, jsonOptions } from "../api.js";
 
 export function getArticleList(
   page = 1,
@@ -6,112 +6,42 @@ export function getArticleList(
   orderBy = "recent",
   keyword = "",
 ) {
-  const params = new URLSearchParams({
-    page,
-    pageSize,
-    orderBy,
-    keyword,
-  });
-
-  const url = `${BASE_URL}/articles?${params}`;
-
-  return fetch(url)
-    .then((response) => {
-      if (!response.ok) {
-        throw new Error(`게시글 목록 조회 실패: ${response.status}`);
-      }
-
-      return response.json();
-    })
-    .catch((error) => {
-      console.error(error);
-      throw error;
-    });
+  const params = new URLSearchParams({ page, pageSize, orderBy, keyword });
+  return requestWithThen(
+    `/articles?${params}`,
+    undefined,
+    "게시글 목록 조회 실패",
+  );
 }
-// 게시글 상세 조회
+
 export function getArticle(articleId) {
-  const url = `${BASE_URL}/articles/${articleId}`;
-
-  return fetch(url)
-    .then((response) => {
-      if (!response.ok) {
-        throw new Error(`게시글 상세 조회 실패: ${response.status}`);
-      }
-      return response.json();
-    })
-    .catch((error) => {
-      console.error(error);
-      throw error;
-    });
+  return requestWithThen(
+    `/articles/${articleId}`,
+    undefined,
+    "게시글 상세 조회 실패",
+  );
 }
+
 export function createArticle(title, content, image) {
-  const url = `${BASE_URL}/articles`;
-
-  return fetch(url, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      title,
-      content,
-      image,
-    }),
-  })
-    .then((response) => {
-      if (!response.ok) {
-        throw new Error(`게시글 생성 실패: ${response.status}`);
-      }
-
-      return response.json();
-    })
-    .catch((error) => {
-      console.error(error);
-      throw error;
-    });
+  return requestWithThen(
+    "/articles",
+    jsonOptions("POST", { title, content, image }),
+    "게시글 생성 실패",
+  );
 }
 
 export function patchArticle(articleId, title, content, image) {
-  const url = `${BASE_URL}/articles/${articleId}`;
-
-  return fetch(url, {
-    method: "PATCH",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      title,
-      content,
-      image,
-    }),
-  })
-    .then((response) => {
-      if (!response.ok) {
-        throw new Error(`게시글 수정 실패: ${response.status}`);
-      }
-
-      return response.json();
-    })
-    .catch((error) => {
-      console.error(error);
-      throw error;
-    });
+  return requestWithThen(
+    `/articles/${articleId}`,
+    jsonOptions("PATCH", { title, content, image }),
+    "게시글 수정 실패",
+  );
 }
+
 export function deleteArticle(articleId) {
-  const url = `${BASE_URL}/articles/${articleId}`;
-
-  return fetch(url, {
-    method: "DELETE",
-  })
-    .then((response) => {
-      if (!response.ok) {
-        throw new Error(`게시글 삭제 실패: ${response.status}`);
-      }
-
-      return response.json();
-    })
-    .catch((error) => {
-      console.error(error);
-      throw error;
-    });
+  return requestWithThen(
+    `/articles/${articleId}`,
+    { method: "DELETE" },
+    "게시글 삭제 실패",
+  );
 }
