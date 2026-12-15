@@ -1,0 +1,21 @@
+{
+  "name": "panda-market",
+  "version": "1.0.0",
+  "description": "- 랜딩 페이지\r - 로그인 페이지\r - 회원가입 페이지",
+  "main": "main.js",
+  "scripts": {
+    "start": "node main.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jinmokim2/18-sprint-mission-fe.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/jinmokim2/18-sprint-mission-fe/issues"
+  },
+  "homepage": "https://github.com/jinmokim2/18-sprint-mission-fe#readme"
+}
