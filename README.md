@@ -1,15 +1,16 @@
-# 판다마켓 - 로그인 및 회원가입 페이지
+# 판다마켓 (Panda Market)
 
 ## 프로젝트 소개
 
-판다마켓의 로그인 및 회원가입 페이지를 구현하는 스프린트 미션입니다.
-
-HTML과 CSS를 활용하여 웹 페이지를 구성하고, 사용자 친화적인 UI를 만드는 것을 목표로 합니다.
+판다마켓의 랜딩, 로그인, 회원가입 페이지를 구현하고, REST API를 활용해 상품과 게시글의 CRUD(Create, Read, Update, Delete) 기능을 JavaScript 함수로 구현한 프로젝트입니다.
 
 ## 개발 환경
 
 - HTML5
-- CSS
+- CSS3
+- JavaScript (ES Modules)
+- Node.js
+- REST API (`fetch`)
 - Visual Studio Code
 
 ## 협업 및 버전 관리
@@ -26,112 +27,83 @@ HTML과 CSS를 활용하여 웹 페이지를 구성하고, 사용자 친화적�
 
 ## 배포
 
-- Netlify를 이용한 웹 페이지 배포 예정
+- Netlify를 이용한 웹 페이지 배포
+
+## 배포 주소
+
+[판다마켓 배포 페이지](https://codeitsprintmission2cjm.netlify.app/)
 
 ## 주요 기능
 
-- 로그인 페이지
-- 회원가입 페이지
+### 페이지 (미션 1, 2)
+
+- 랜딩 페이지
+- 로그인 / 회원가입 페이지
 - SNS 로그인 링크 연결
 - 입력 필드 Focus 스타일 적용
-- 로그인 및 회원가입 페이지 간 이동
 - 비밀번호 표시 및 숨김 아이콘 UI
 
----
+### Article API (미션 3)
 
-# 미션 요구사항 체크리스트
+- 게시글 목록 조회 (`page`, `pageSize`, `keyword` 쿼리 파라미터 사용)
+- 게시글 상세 조회, 등록, 수정, 삭제
+- `.then()` / `.catch()` 방식으로 비동기 및 오류 처리
 
-## 1. 기본 요구사항
+### Product API (미션 3)
 
-- [x] `README.md` 파일 작성 및 Markdown 활용
-- [x] 원본 저장소 `1-Sprint-Mission` Fork
-- [x] 개인 작업 브랜치에 미션 업로드
-- [x] 작업 내용에 맞는 Commit 메시지 작성
-- [x] 원본 저장소의 지정 브랜치로 Pull Request 생성
-- [x] Pull Request에 미션 체크리스트 작성
-- [x] Pull Request에 주요 변경 사항 작성
-- [x] Pull Request에 멘토님께 전달할 메시지 작성
-- [x] Git 작업 과정에서 Unix 명령어 활용
-- [x] Netlify를 이용한 HTML/CSS 페이지 배포
+- 상품 목록 조회 (`page`, `pageSize`, `keyword` 쿼리 파라미터 사용)
+- 상품 상세 조회, 등록, 수정, 삭제
+- `async/await`, `try/catch` 방식으로 비동기 및 오류 처리
 
-## 2. 공통 요구사항
+### 공통
 
-### 로그인 및 회원가입 공통
+- 응답 상태 코드가 2XX가 아닐 경우 상태 코드를 포함한 에러 메시지를 콘솔에 출력
+- 반복되는 요청/에러 처리 로직을 `api.js`의 공통 함수로 분리
 
-- [x] 판다마켓 로고 클릭 시 메인 페이지로 이동
-- [x] Google 아이콘 클릭 시 Google 페이지로 이동
-- [x] Kakao 아이콘 클릭 시 Kakao 페이지로 이동
-- [x] 입력 필드 Focus 시 테두리 색상 `#3692FF` 적용
-- [x] 입력 필드 Focus 해제 시 테두리 제거
-- [x] 비밀번호 입력 필드 오른쪽에 눈 모양 아이콘 표시
-- [x] 비밀번호 확인 입력 필드 오른쪽에 눈 모양 아이콘 표시
+## 프로젝트 구조
 
-## 3. 로그인 페이지
+```text
+codeitsprint/
+├── js/
+│   ├── main.js
+│   ├── api.js
+│   └── services/
+│       ├── ArticleService.js
+│       └── ProductService.js
+├── css/
+├── html/
+├── img/
+├── index.html
+├── package.json
+└── README.md
+```
 
-- [x] 로그인 페이지 HTML 구조 작성
-- [x] 판다마켓 로고 및 이미지 적용
-- [x] 이메일 입력 필드 구현
-- [x] 비밀번호 입력 필드 구현
-- [x] 비밀번호 눈 모양 아이콘 표시
-- [x] 로그인 버튼 구현
-- [x] 입력값에 따른 로그인 버튼 색상 변경
-- [x] 간편 로그인 영역 구현
-- [x] Google 및 Kakao 링크 연결
-- [x] 회원가입 페이지 이동 링크 구현
-- [x] CSS를 활용한 로그인 페이지 레이아웃 구현
-- [x] Figma 디자인을 기준으로 크기 및 간격 조정
+### 주요 파일 설명
 
-## 4. 회원가입 페이지
+- `main.js`: 각 API 함수를 실행해 CRUD 동작과 에러 케이스를 확인
+- `api.js`: `BASE_URL`과 공통 요청 함수(`requestWithThen`, `requestWithAwait`, `jsonOptions`)
+- `ArticleService.js`: 게시글 관련 API 함수
+- `ProductService.js`: 상품 관련 API 함수
+- `package.json`: 프로젝트 설정 (`"type": "module"`)
+- `index.html`: 랜딩 페이지
 
-- [x] 회원가입 페이지 HTML 구조 작성
-- [x] 판다마켓 로고 및 이미지 적용
-- [x] 이메일 입력 필드 구현
-- [x] 닉네임 입력 필드 구현
-- [x] 비밀번호 입력 필드 구현
-- [x] 비밀번호 확인 입력 필드 구현
-- [x] 비밀번호 및 비밀번호 확인 눈 모양 아이콘 표시
-- [x] 회원가입 버튼 구현
-- [x] 로그인 페이지 이동 링크 구현
-- [x] 입력 필드 Focus 스타일 적용
-- [x] Figma 디자인을 기준으로 레이아웃 구현
+## 실행 방법
 
-## 5. 심화 요구사항
+```bash
+node js/main.js
+```
 
-- [x] CSS 변수를 활용하여 주요 색상 관리
-- [x] Google Analytics를 활용한 방문자 수 확인
+게시글과 상품의 생성 → 조회 → 수정 → 삭제 과정과, 존재하지 않는 id를 조회했을 때의 404 에러 처리가 콘솔에 출력됩니다.
 
----
+## 기술적 특징
 
-## 작업 기록
-
-### 로그인 페이지
-
-- HTML과 CSS를 활용하여 로그인 페이지 구현
-- Figma 디자인을 기준으로 전체 레이아웃 구성
-- 이메일 및 비밀번호 입력 필드 스타일 적용
-- 입력 필드 Focus 스타일 구현
-- 입력값에 따른 로그인 버튼 색상 변경
-- Google 및 Kakao 간편 로그인 링크 연결
-- 비밀번호 눈 모양 아이콘 배치
-- 메인 페이지 및 회원가입 페이지 이동 링크 연결
-
-### 회원가입 페이지
-
-- 작업 예정
-
-## Git 협업 절차
-
-1. 원본 저장소 Fork
-2. 개인 작업 브랜치 생성 및 이동
-3. HTML/CSS 작업 진행
-4. 변경 사항 확인
-5. 작업 단위별 Commit
-6. 개인 원격 저장소에 Push
-7. 원본 저장소의 지정 브랜치로 Pull Request 생성
-8. Pull Request에 체크리스트, 주요 변경 사항, 멘토님께 전달할 메시지 작성
+- API 요청 로직과 서비스 로직을 분리하여 재사용성과 유지보수성 향상
+- JavaScript 모듈(`import` / `export`)을 활용한 기능별 코드 구성
+- Article은 `.then/.catch`, Product는 `async/await`와 `try/catch`로 각각 비동기 처리
+- CSS 변수를 활용한 주요 색상 관리
+- Google Analytics를 활용한 방문자 수 확인
 
 ## 참고
 
-- 본 프로젝트는 Codeit Sprint Mission의 요구사항을 기반으로 진행합니다.
-- 페이지 디자인은 제공된 Figma 시안을 참고합니다.
-- 미션 진행 상황에 따라 체크리스트를 업데이트합니다.
+- 본 프로젝트는 Codeit Sprint Mission을 기반으로 진행합니다.
+- API 명세와 제공된 Figma 디자인을 참고하여 구현합니다.
