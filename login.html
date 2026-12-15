@@ -16,6 +16,17 @@
     />
     <!-- css -->
     <link rel="stylesheet" href="./login.css" />
+    <script
+      async
+      src="https://www.googletagmanager.com/gtm.js?id=GTM-TRDJDQFZ"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+    </script>
   </head>
   <body>
     <main class="login-container">
@@ -27,23 +38,28 @@
       </header>
 
       <!-- 로그인 -->
-      <div class="login-form">
-        <h1>이메일</h1>
-        <input type="email" placeholder="이메일을 입력해주세요" />
-      </div>
-      <div class="password">
-        <h1>비밀번호</h1>
-        <div class="password-input">
-          <input type="password" placeholder="비밀번호를 입력해주세요" />
-          <img
-            src="./img/btn_visibility_on_24px.png"
-            alt="비밀번호표시 아이콘"
-          />
+      <form class="login">
+        <div class="login-form">
+          <h1>이메일</h1>
+          <input type="email" placeholder="이메일을 입력해주세요" required />
         </div>
-      </div>
-      <!-- 로그인 버튼  -->
-      <button type="button" class="login-bar">로그인</button>
-
+        <div class="password">
+          <h1>비밀번호</h1>
+          <div class="password-input">
+            <input
+              type="password"
+              placeholder="비밀번호를 입력해주세요"
+              required
+            />
+            <img
+              src="./img/btn_visibility_on_24px.png"
+              alt="비밀번호표시 아이콘"
+            />
+          </div>
+        </div>
+        <!-- 로그인 버튼  -->
+        <button type="submit" class="login-bar">로그인</button>
+      </form>
       <!-- 간편로그인 -->
       <div class="social-login">
         <div class="social-inner">
@@ -58,7 +74,6 @@
           </div>
         </div>
       </div>
-
       <!-- 회원가입 -->
       <div class="signup">
         <h2>
