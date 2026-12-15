@@ -7,8 +7,8 @@ import {
 } from "./services/articleService.js";
 
 import {
-  GetProductList,
-  GetProduct,
+  getProductList,
+  getProduct,
   createProduct,
   patchProduct,
   deleteProduct,
@@ -38,9 +38,10 @@ async function testArticle() {
     const updatedArticle = await patchArticle(id, {
       title: "수정된 제목",
     });
-    console.log("수정된 제목");
+    console.log("게시글 수정:", updatedArticle);
 
     await deleteArticle(id);
+    console.log("게시글 삭제 완료");
   } catch (error) {
     console.error(error.message);
   }
@@ -50,7 +51,7 @@ async function testArticle() {
 
 async function testProduct() {
   try {
-    const products = await GetProductList(1, 10, "");
+    const products = await getProductList(1, 10, "");
     console.log("상품 목록:", products);
 
     const newProduct = await createProduct(
@@ -62,13 +63,13 @@ async function testProduct() {
     );
     console.log("상품 생성:", newProduct);
 
-    if (!newProduct || newProduct.id === null) {
+    if (!newProduct || newProduct.id == null) {
       throw new Error("상품 생성 실패");
     }
 
     const id = newProduct.id;
 
-    const product = await GetProduct(id);
+    const product = await getProduct(id);
     console.log("상품 상세:", product);
 
     const updatedProduct = await patchProduct(id, {
@@ -78,6 +79,7 @@ async function testProduct() {
     console.log("상품 수정:", updatedProduct);
 
     await deleteProduct(id);
+    console.log("상품 삭제 완료");
   } catch (error) {
     console.error(error.message);
   }

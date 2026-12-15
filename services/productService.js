@@ -1,90 +1,48 @@
-const BASE_URL = "https://panda-market-api-crud.vercel.app";
+import { api } from "../api.js";
 
-export async function GetProductList(page = 1, pageSize = 10, keyword = "") {
-  try {
-    const params = new URLSearchParams({
-      page,
-      pageSize,
-      keyword,
-    });
-    const response = await fetch(`${BASE_URL}/product?${params}`, {
-      method: "GET",
-    });
-    if (!response.ok) {
-      throw new error(`HTTP error: ${response.status}`);
-    }
-
-    return await response.json();
-  } catch (error) {
-    console.error(error.message);
-  }
+// 상품 목록 조회
+export async function getProductList(page = 1, pageSize = 10, keyword = "") {
+  const params = new URLSearchParams({
+    page,
+    pageSize,
+    keyword,
+  });
+  return await api(`/products?${params}`, {
+    method: "GET",
+  });
 }
 
-export async function GetProduct(id) {
-  try {
-    const response = await fetch(`${BASE_URL}/products/${id}`, {
-      method: "GET",
-    });
-    if (!response.ok) {
-      throw new error(`HTTP error: ${response.status}`);
-    }
-    return await response.json();
-  } catch (error) {
-    console.error(error.message);
-  }
+// 상품 상세 조회
+export async function getProduct(id) {
+  return await api(`/products/${id}`, {
+    method: "GET",
+  });
 }
-
+// 상품 생성
 export async function createProduct(name, description, price, tags, images) {
-  try {
-    const response = await fetch(`${BASE_URL}/products`, {
-      method: "POST",
-      headers: {
-        "content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        name,
-        description,
-        price,
-        tags,
-        images,
-      }),
-    });
-    if (!response.ok) {
-      throw new Error(`HTTP error: ${response.status}`);
-    }
-    return await response.json();
-  } catch (error) {
-    console.error(error.message);
-  }
-}
-export async function patchProduct(id, data) {
-  try {
-    const response = await fetch(`${BASE_URL}/products/${id}`, {
-      method: "PATCH",
-      headers: {
-        "content-Type": "application/json",
-      },
-      body: JSON.stringify(data),
-    });
-    if (!response.ok) {
-      throw new Error(`HTTP error: ${response.status}`);
-    }
-    return await response.json();
-  } catch (error) {
-    console.error(error.message);
-  }
+  return await api("/products", {
+    method: "POST",
+    body: JSON.stringify({
+      name,
+      description,
+      price,
+      tags,
+      images,
+    }),
+  });
 }
 
+// 상품 수정
+export async function patchProduct(id, data) {
+  return await api(`/products/${id}`, {
+    method: "PATCH",
+    body: JSON.stringify(data),
+  });
+}
+
+// 상품 삭제
 export async function deleteProduct(id) {
-  try {
-    const response = await fetch(`${BASE_URL}/products/${id}`, {
-      method: "DELETE",
-    });
-    if (!response.ok) {
-      throw new Error(`HTTP error: ${response.status}`);
-    }
-    console.log("상품 삭제 완료");
-  } catch (error) {
-    console.error(error.message);
-  }
+  return await api(`/products/${id}`, {
+    method: "DELETE",
+  });
 }
