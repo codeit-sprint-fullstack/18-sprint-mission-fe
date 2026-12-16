@@ -19,12 +19,12 @@ header .container {
 
 header .container .nav > a.login-btn {
   padding: 0.75rem 1.4375rem;
-  background-color: #3692ff;
+  background-color: var(--primary-100);
   border-radius: 8px;
   font-size: 1rem;
   font-weight: 600;
   line-height: 1.625rem;
   letter-spacing: 0;
-  color: #f3f4f6;
+  color: var(--gray-100);
   white-space: nowrap;
 }

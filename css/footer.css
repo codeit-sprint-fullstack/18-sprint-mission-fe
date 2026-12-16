@@ -1,7 +1,7 @@
 footer {
   width: 100vw;
   height: 10rem;
-  background-color: #111827;
+  background-color: var(--gray-900);
 }
 
 footer .container {
@@ -23,7 +23,7 @@ footer .container nav.bottom-nav a {
 }
 
 footer .container p.copyright {
-  color: #9ca3af;
+  color: var(--gray-400);
   display: flex;
   align-items: center;
 }
@@ -35,7 +35,7 @@ footer .container nav.bottom-nav {
 }
 
 footer .container nav.bottom-nav a {
-  color: #e5e7eb;
+  color: var(--gray-200);
 }
 
 footer .container .sns-nav {

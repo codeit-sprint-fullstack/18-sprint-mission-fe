@@ -175,3 +175,58 @@ https://sprint-mission-seokwon.netlify.app/
 - [x] 본인 브랜치 생성 및 작업물 업로드
 - [x] 적절한 커밋 메시지 작성
 - [x] Unix
+
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+# 스프린트 미션 3 - 두 가지 주요 API(Article API와 Product API)를 사용하여 다양한 CRUD(생성, 읽기, 업데이트, 삭제) 기능을 구현
+
+## 요구사항
+
+### 공통
+
+- [x] Github에 스프린트 미션 PR 만들기
+
+### Article API (ArticleService.js)
+
+- [x] `getArticleList()` : GET 메서드 사용
+  - [x] `page`, `pageSize`, `keyword` 쿼리 파라미터 사용
+- [x] `getArticle()` : GET 메서드 사용
+- [x] `createArticle()` : POST 메서드 사용
+  - [x] request body에 `title`, `content`, `image` 포함
+- [x] `patchArticle()` : PATCH 메서드 사용
+- [x] `deleteArticle()` : DELETE 메서드 사용
+- [x] `fetch` 혹은 `axios` 사용
+  - [x] 응답 상태 코드가 2XX가 아니면 에러 메시지를 콘솔에 출력
+- [x] `.then()` 으로 비동기 처리
+- [x] `.catch()` 로 오류 처리
+
+### Product API (ProductService.js)
+
+- [x] `getProductList()` : GET 메서드 사용
+  - [x] `page`, `pageSize`, `keyword` 쿼리 파라미터 사용
+- [x] `getProduct()` : GET 메서드 사용
+- [x] `createProduct()` : POST 메서드 사용
+  - [x] request body에 `name`, `description`, `price`, `tags`, `images` 포함
+- [x] `patchProduct()` : PATCH 메서드 사용
+- [x] `deleteProduct()` : DELETE 메서드 사용
+- [x] `async/await` 으로 비동기 처리
+- [x] `try/catch` 로 오류 처리
+
+### 파일 구조
+
+- [x] 구현한 함수들을 파일로 분리
+  - [x] `export` 활용
+  - [x] `ProductService.js` 에 Product API 관련 함수 작성
+  - [x] `ArticleService.js` 에 Article API 관련 함수 작성
+- [x] 그 외 코드는 모두 `main.js` 에 작성
+  - [x] `import` 활용
+  - [x] 각 함수를 실행하는 코드를 작성하고 제대로 동작하는지 확인
+
+<br >
+
+![alt text](README_images/sprint3.png)
