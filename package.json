@@ -1,0 +1,22 @@
+{
+  "name": "panda-market",
+  "version": "1.0.0",
+  "description": "일상의 모든 물건을 거래하는 중고거래 마켓 웹 서비스의 프론트엔드 UI 구현 프로젝트입니다.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node main.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/youngmi-k/18-sprint-mission-fe.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/youngmi-k/18-sprint-mission-fe/issues"
+  },
+  "homepage": "https://github.com/youngmi-k/18-sprint-mission-fe#readme",
+  "type": "module"
+}

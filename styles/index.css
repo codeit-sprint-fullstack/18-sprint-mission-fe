@@ -78,7 +78,7 @@ section {
 
 .gnb-logo {
   width: min(9.5625rem, 153px);
-  height: main(3.1875rem, 51px);
+  height: min(3.1875rem, 51px);
   cursor: pointer;
 }
 
