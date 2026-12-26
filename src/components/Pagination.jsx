@@ -1,12 +1,9 @@
 import ArrowIcons from "./ArrowIcon";
-import "../styles/Products.css";
-export default function Pagination() {
-  const [currentPage, setCurrentPage] = useState(1);
-  const [totalPage, setTotalPage] = useState(1);
+function Pagination({ currentPage, totalPage, onPageChange }) {
   return (
     <div className="pagination">
       <div className="page-inner">
-        <button disabled={currentPage === 1} onClick={() => setCurrentPage(1)}>
+        <button disabled={currentPage === 1} onClick={() => onPageChange(1)}>
           <ArrowIcons className="arrow" id="left" />
         </button>
 
@@ -15,7 +12,7 @@ export default function Pagination() {
             <button
               key={num}
               className={`page-num ${num === currentPage ? "active" : ""}`}
-              onClick={() => setCurrentPage(num)}
+              onClick={() => onPageChange(num)}
             >
               {num}
             </button>
@@ -24,7 +21,7 @@ export default function Pagination() {
 
         <button
           disabled={currentPage === totalPage}
-          onClick={() => setCurrentPage(totalPage)}
+          onClick={() => onPageChange(totalPage)}
         >
           <ArrowIcons className="arrow" />
         </button>
@@ -32,3 +29,5 @@ export default function Pagination() {
     </div>
   );
 }
+
+export default Pagination;

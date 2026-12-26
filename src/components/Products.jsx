@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import { useMediaQuery } from "react-responsive";
+import ProductCard from "./ProductCard";
+import Pagination from "./Pagination";
 import search from "../assets/search.svg";
 import Polygon from "../assets/Polygon.svg";
 import sortIcon from "../assets/sortIcon.svg";
-import likeIcon from "../assets/likeIcon.svg";
-import ArrowIcons from "./ArrowIcon";
 import "../styles/Products.css";
 
 const PRODUCTS_URL = "https://panda-market-api.vercel.app/products";
@@ -12,28 +12,6 @@ const SORT_ORDER = [
   { value: "recent", label: "최신순" },
   { value: "favorite", label: "좋아요순" },
 ];
-
-function ProductCard({ product }) {
-  return (
-    <div className="product-wrap">
-      <div className="imgBox">
-        <img src={product.images?.[0]} alt="상품 이미지" />
-      </div>
-      <div className="textBox">
-        <span className="product-name">{product.name}</span>
-        <span className="product-price">
-          {product.price.toLocaleString()}원
-        </span>
-        <div className="like-wrap">
-          <div className="like-icon">
-            <img src={likeIcon} alt="좋아요" />
-          </div>
-          <div className="like-count">{product.favoriteCount}</div>
-        </div>
-      </div>
-    </div>
-  );
-}
 
 function Products() {
   const [products, setProducts] = useState([]);
@@ -197,36 +175,11 @@ function Products() {
           ))}
         </div>
         {/* pagination */}
-        <div className="pagination">
-          <div className="page-inner">
-            <button
-              disabled={currentPage === 1}
-              onClick={() => setCurrentPage(1)}
-            >
-              <ArrowIcons className="arrow" id="left" />
-            </button>
-
-            {Array.from(
-              { length: Math.min(totalPage, 5) },
-              (_, i) => i + 1,
-            ).map((num) => (
-              <button
-                key={num}
-                className={`page-num ${num === currentPage ? "active" : ""}`}
-                onClick={() => setCurrentPage(num)}
-              >
-                {num}
-              </button>
-            ))}
-
-            <button
-              disabled={currentPage === totalPage}
-              onClick={() => setCurrentPage(totalPage)}
-            >
-              <ArrowIcons className="arrow" />
-            </button>
-          </div>
-        </div>
+        <Pagination
+          currentPage={currentPage}
+          totalPage={totalPage}
+          onPageChange={setCurrentPage}
+        />
       </div>
     </div>
   );
