@@ -2,16 +2,11 @@ import { useEffect, useState } from "react";
 import { useMediaQuery } from "react-responsive";
 import ProductCard from "./ProductCard";
 import Pagination from "./Pagination";
+import SortDropdown from "./SortDropdown";
 import search from "../assets/search.svg";
-import Polygon from "../assets/Polygon.svg";
-import sortIcon from "../assets/sortIcon.svg";
 import "../styles/Products.css";
 
 const PRODUCTS_URL = "https://panda-market-api.vercel.app/products";
-const SORT_ORDER = [
-  { value: "recent", label: "최신순" },
-  { value: "favorite", label: "좋아요순" },
-];
 
 function Products() {
   const [products, setProducts] = useState([]);
@@ -22,8 +17,14 @@ function Products() {
   const [order, setOrder] = useState("recent");
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPage, setTotalPage] = useState(1);
-  const [isOpen, setIsOpen] = useState(false);
 
+  /* 정렬 */
+  function handleSort(value) {
+    setOrder(value);
+    setCurrentPage(1);
+  }
+
+  /* 반응형 */
   const isTablet = useMediaQuery({
     minWidth: 744,
     maxWidth: 1023,
@@ -38,13 +39,6 @@ function Products() {
     setPrevSize(allSize);
     setCurrentPage(1);
   }
-  const selectLabel = SORT_ORDER.find((option) => option.value === order);
-
-  /* 정렬 */
-  const selectOption = (value) => {
-    setOrder(value);
-    setIsOpen(false);
-  };
 
   /* bests 베스트상품 */
   useEffect(() => {
@@ -141,32 +135,7 @@ function Products() {
             상품 등록하기
           </button>
           {/* drop down */}
-          <div className="drop-down">
-            {/* outline */}
-            <button
-              className="drop-btn"
-              value={order}
-              onClick={() => setIsOpen((prev) => !prev)}
-            >
-              <span className="drop-label">{selectLabel?.label}</span>
-              <img
-                className={`polygon ${isOpen ? "active" : ""}`}
-                src={Polygon}
-                alt="polygon"
-              />
-              <img className="sort-icon" src={sortIcon} alt="sort-icon" />
-            </button>
-            {/* inline */}
-            <ul className={`${isOpen ? "active" : ""}`}>
-              {SORT_ORDER.map((option) => (
-                <li key={option.value}>
-                  <button onClick={() => selectOption(option.value)}>
-                    {option.label}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <SortDropdown order={order} onOrderChange={handleSort} />
         </div>
 
         <div className="products" id="all">
