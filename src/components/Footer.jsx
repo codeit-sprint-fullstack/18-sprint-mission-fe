@@ -1,7 +1,7 @@
-import facebook from '../assets/logo/facebook-logo.svg';
-import twitter from '../assets/logo/twitter-logo.svg';
-import youtube from '../assets/logo/youtube-logo.svg';
-import instagram from '../assets/logo/instagram-logo.svg';
+import facebook from '../assets/icons/ic-facebook.svg';
+import twitter from '../assets/icons/ic-twitter.svg';
+import youtube from '../assets/icons/ic-youtube.svg';
+import instagram from '../assets/icons/ic-instagram.svg';
 
 export default function Footer() {
   return (
