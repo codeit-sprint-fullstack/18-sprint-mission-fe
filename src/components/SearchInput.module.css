@@ -1,0 +1,33 @@
+.wrapper {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  max-width: 325px;
+  max-height: 42px;
+  padding: 9px 20px 9px 16px;
+  border-radius: 12px;
+  background-color: var(--secondary-100);
+}
+
+.icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  outline: none;
+
+  color: var(--secondary-800);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.625;
+}
+
+.input::placeholder {
+  color: var(--secondary-400);
+}
