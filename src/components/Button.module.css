@@ -1,6 +1,9 @@
 .button {
   border: none;
   cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  max-height: 42px;
 }
 
 .primary {
