@@ -2,16 +2,17 @@ import facebook from '../assets/icons/ic-facebook.svg';
 import twitter from '../assets/icons/ic-twitter.svg';
 import youtube from '../assets/icons/ic-youtube.svg';
 import instagram from '../assets/icons/ic-instagram.svg';
+import styles from './Footer.module.css';
 
 export default function Footer() {
   return (
-    <footer className="footer">
-      <div className="footer-text">@codeit - 2024</div>
-      <nav>
+    <footer className={styles.footer}>
+      <div className={styles.copyright}>@codeit - 2024</div>
+      <nav className={styles.links}>
         <a href="#">Privacy Policy</a>
         <a href="#">FAQ</a>
       </nav>
-      <div className="sns-container">
+      <div className={styles.socials}>
         <a
           href="https://www.facebook.com/"
           target="_blank"

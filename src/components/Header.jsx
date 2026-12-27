@@ -1,18 +1,19 @@
 import Button from './Button';
 import logo from '../assets/logo/logo.svg';
+import styles from './Header.module.css';
 
 export default function Header() {
   return (
-    <header>
-      <div className="gnb">
-        <div className="gnb-menu">
+    <header className={styles.header}>
+      <div className={styles.container}>
+        <div className={styles.left}>
           <a href="/">
-            <img className="gnb-logo" src={logo} />
+            <img className={styles.logo} src={logo} alt="판다마켓 로고" />
           </a>
-          <div className="button-container">
+          <nav>
             <Button variant="ghost">자유게시판</Button>
             <Button variant="ghost">중고마켓</Button>
-          </div>
+          </nav>
         </div>
         <Button variant="primary">로그인</Button>
       </div>
