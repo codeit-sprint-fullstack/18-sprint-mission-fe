@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
 import "./App.css";
 
-const URL =
-  "https://panda-market-api.vercel.app/products?page=1&pageSize=10&orderBy=recent";
+const BASE_URL = "https://panda-market-api.vercel.app/products";
 
 function ProductItem({ name, images, favoriteCount, price }) {
   const imgError =
@@ -26,20 +25,28 @@ function ProductItem({ name, images, favoriteCount, price }) {
 }
 
 function App() {
-  const [products, setProducts] = useState([]);
+  const [products, setProducts] = useState([]); // 상품데이터
+  const [orderBy, setOrderBy] = useState("recent"); // 정렬
 
   useEffect(() => {
-    fetch(URL) // URL로 fetch 요청
+    fetch(`${BASE_URL}?page=1&pageSize=10&orderBy=${orderBy}`) // URL로 fetch 요청
       .then((res) => res.json()) // 응답을 json으로 변환
-      .then((data) => setProducts(data.list)); // list 목록만 꺼내 저장하기
-  }, []);
+      .then(({ list }) => setProducts(list)); // list 목록만 꺼내 저장하기
+  }, [orderBy]);
 
   return (
-    <ul className="items">
-      {products.map((item) => {
-        return <ProductItem key={item.id} {...item} />;
-      })}
-    </ul>
+    <>
+      <select value={orderBy} onChange={(e) => setOrderBy(e.target.value)}>
+        <option value="recent">최신 순</option>
+        <option value="favorite">좋아요 순</option>
+      </select>
+
+      <ul className="items">
+        {products.map((item) => {
+          return <ProductItem key={item.id} {...item} />;
+        })}
+      </ul>
+    </>
   );
 }
 
