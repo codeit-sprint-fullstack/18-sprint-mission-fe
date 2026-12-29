@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import "./App.css";
+import Header from "./components/Header";
 
 const BASE_URL = "https://panda-market-api.vercel.app/products";
 
@@ -64,6 +65,7 @@ function App() {
 
   return (
     <>
+      <Header />
       <h2>베스트 상품</h2>
 
       <ul className="items best">
