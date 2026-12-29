@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import "./App.css";
 import Header from "./components/Header";
+import Footer from "./components/Footer";
 
 const BASE_URL = "https://panda-market-api.vercel.app/products";
 
@@ -121,6 +122,7 @@ function App() {
           다음
         </button>
       </div>
+      <Footer />
     </>
   );
 }
