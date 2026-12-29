@@ -27,12 +27,13 @@ function ProductItem({ name, images, favoriteCount, price }) {
 function App() {
   const [products, setProducts] = useState([]); // 상품데이터
   const [orderBy, setOrderBy] = useState("recent"); // 정렬
+  const [page, setPage] = useState(1); // 현재 페이지
 
   useEffect(() => {
-    fetch(`${BASE_URL}?page=1&pageSize=10&orderBy=${orderBy}`) // URL로 fetch 요청
+    fetch(`${BASE_URL}?page=${page}&pageSize=10&orderBy=${orderBy}`) // URL로 fetch 요청
       .then((res) => res.json()) // 응답을 json으로 변환
       .then(({ list }) => setProducts(list)); // list 목록만 꺼내 저장하기
-  }, [orderBy]);
+  }, [orderBy, page]);
 
   return (
     <>
@@ -46,6 +47,17 @@ function App() {
           return <ProductItem key={item.id} {...item} />;
         })}
       </ul>
+
+      <div>
+        <button
+          onClick={() => setPage((prev) => prev - 1)}
+          disabled={page === 1}
+        >
+          이전
+        </button>
+        <span>{page}</span>
+        <button onClick={() => setPage((prev) => prev + 1)}>다음</button>
+      </div>
     </>
   );
 }
