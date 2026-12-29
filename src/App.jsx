@@ -46,8 +46,6 @@ function App() {
     .map((i) => startPage + i)
     .filter((number) => number <= lastPage);
 
-  useEffect(() => console.log(page, pageNumbers), [page, pageNumbers]);
-
   return (
     <>
       <select
