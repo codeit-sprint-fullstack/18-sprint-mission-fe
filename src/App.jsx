@@ -1,19 +1,15 @@
+import { useEffect, useState } from 'react';
+import { getProductList } from './api/products';
+import { useFetch } from './hooks/useFetch';
+import { useIsMobile, useIsTablet } from './hooks/useMediaQuery';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import ProductList from './components/ProductList';
 import Pagination from './components/Pagination';
 import ProductHeader from './components/ProductHeader';
-import { useEffect, useState } from 'react';
-import { useIsMobile, useIsTablet } from './hooks/useMediaQuery';
 import './App.css';
 
-const BASE_URL = 'https://panda-market-api.vercel.app';
-const PRODUCTS_ENDPOINT = '/products';
-
 function App() {
-  const [items, setItems] = useState([]);
-  const [totalCount, setTotalCount] = useState(0);
-  const [bestItems, setBestItems] = useState([]);
   const [pgNum, setPgNum] = useState(1);
   const [order, setOrder] = useState('recent');
   const [keyword, setKeyword] = useState('');
@@ -32,52 +28,6 @@ function App() {
     setPgNum(1);
   }
 
-  const handleOrderChange = (newOrder) => {
-    setOrder(newOrder);
-    setPgNum(1);
-  };
-
-  useEffect(() => {
-    async function fetchBestData() {
-      try {
-        const response = await fetch(
-          `${BASE_URL}${PRODUCTS_ENDPOINT}?page=1&pageSize=${bestPageSize}&orderBy=favorite`,
-        );
-        if (!response.ok) throw new Error(`HTTP 에러 발생! ${response.status}`);
-        const data = await response.json();
-        setBestItems(data.list);
-      } catch (err) {
-        console.error(err);
-      }
-    }
-    fetchBestData();
-  }, [bestPageSize]);
-
-  useEffect(() => {
-    async function fetchData() {
-      const params = new URLSearchParams({
-        page: pgNum,
-        pageSize,
-        orderBy: order,
-        keyword: debouncedKeyword,
-      });
-
-      try {
-        const response = await fetch(
-          `${BASE_URL}${PRODUCTS_ENDPOINT}?${params.toString()}`,
-        );
-        if (!response.ok) throw new Error(`HTTP 에러 발생! ${response.status}`);
-        const { list, totalCount } = await response.json();
-        setItems(list);
-        setTotalCount(totalCount);
-      } catch (error) {
-        console.error(error.message);
-      }
-    }
-
-    fetchData();
-  }, [pgNum, order, debouncedKeyword, pageSize]);
-
   useEffect(() => {
     const timer = setTimeout(() => {
       setDebouncedKeyword(keyword);
@@ -86,6 +36,32 @@ function App() {
 
     return () => clearTimeout(timer);
   }, [keyword]);
+
+  const { data: bestData } = useFetch(
+    () =>
+      getProductList({ page: 1, pageSize: bestPageSize, orderBy: 'favorite' }),
+    [bestPageSize],
+  );
+
+  const { data: productsData } = useFetch(
+    () =>
+      getProductList({
+        page: pgNum,
+        pageSize,
+        orderBy: order,
+        keyword: debouncedKeyword,
+      }),
+    [pgNum, pageSize, order, debouncedKeyword],
+  );
+
+  const bestItems = bestData?.list ?? [];
+  const items = productsData?.list ?? [];
+  const totalCount = productsData?.totalCount ?? 0;
+
+  const handleOrderChange = (newOrder) => {
+    setOrder(newOrder);
+    setPgNum(1);
+  };
 
   return (
     <>
