@@ -1,0 +1,83 @@
+/* index.css 에 넣어서 관리하면 좋은 것들~
+- 기본 여백 초기화
+- box-sizing
+- :root 색상 변수
+- 공통 폰트
+- body, #root
+- button, input, a, img 등의 기본 스타일 */
+
+/* 기본 스타일 초기화 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* 공통 색상 변수*/
+:root {
+  --white: #ffffff;
+  --section-bg: #fcfcfc;
+  --primary-100: #3692ff;
+  --primary-200: #1967d6;
+  --primary-300: #1251aa;
+  --error-red: #f74747;
+  --secondary-900: #111827;
+  --secondary-800: #1f2937;
+  --secondary-700: #374151;
+  --secondary-600: #4b5563;
+  --secondary-500: #6b7280;
+  --secondary-400: #9ca3af;
+  --secondary-200: #e5e7eb;
+  --coolgrey-100: #f3f4f6;
+  --secondary-grey50: #f9fafb;
+  --header-border: #dfdfdf;
+}
+
+/* 공통 폰트 사이즈 */
+html {
+  font-size: 100%;
+}
+
+body {
+  font-family: "Pretendard Variable", sans-serif;
+  color: var(--secondary-700);
+  word-break: keep-all;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* 버튼 및 입력창 */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+/* 링크 */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* 리스트 */
+ul,
+ol {
+  list-style: none;
+}
+
+/* 이미지 */
+img {
+  display: block;
+  max-width: 100%;
+}
