@@ -21,6 +21,13 @@
   line-height: 1.625;
 }
 
+.iconButton {
+  min-width: 42px;
+  height: 42px;
+  padding: 0;
+  justify-content: center;
+}
+
 .icon {
   width: 24px;
   height: 24px;
@@ -45,6 +52,12 @@
   background-color: #ffffff;
   overflow: hidden;
   z-index: 10;
+}
+
+.iconMenu {
+  right: 0;
+  left: auto;
+  min-width: 130px;
 }
 
 .option {
