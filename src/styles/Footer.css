@@ -1,0 +1,31 @@
+footer {
+  width: 100%;
+  height: 160px;
+  display: flex;
+  background: var(--gray-900);
+  color: #fff;
+  .f-inner {
+    width: 100%;
+    max-width: 1520px;
+    margin: 0 auto;
+    padding: 0 24px;
+    .f-wrap {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      margin-top: 2em;
+      span {
+        color: var(--gray-400);
+      }
+      .center {
+        display: flex;
+        gap: 30px;
+        color: var(--gray-200);
+      }
+      .sns {
+        display: flex;
+        gap: 20px;
+      }
+    }
+  }
+}
