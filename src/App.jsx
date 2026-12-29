@@ -24,15 +24,21 @@ function ProductItem({ name, images, favoriteCount, price }) {
   );
 }
 
+const PAGE_ITEM = 10;
+
 function App() {
   const [products, setProducts] = useState([]); // 상품데이터
   const [orderBy, setOrderBy] = useState("recent"); // 정렬
   const [page, setPage] = useState(1); // 현재 페이지
+  const [lastPage, setLastPage] = useState(1); // 마지막 페이지
 
   useEffect(() => {
-    fetch(`${BASE_URL}?page=${page}&pageSize=10&orderBy=${orderBy}`) // URL로 fetch 요청
+    fetch(`${BASE_URL}?page=${page}&pageSize=${PAGE_ITEM}}&orderBy=${orderBy}`) // URL로 fetch 요청
       .then((res) => res.json()) // 응답을 json으로 변환
-      .then(({ list }) => setProducts(list)); // list 목록만 꺼내 저장하기
+      .then(({ list, totalCount }) => {
+        setProducts(list); // list 목록만 꺼내 저장하기
+        setLastPage(Math.ceil(totalCount / PAGE_ITEM)); // 마지막 페이지 계산
+      });
   }, [orderBy, page]);
 
   return (
@@ -57,12 +63,17 @@ function App() {
       <div>
         <button
           onClick={() => setPage((prev) => prev - 1)}
-          disabled={page === 1}
+          disabled={page <= 1}
         >
           이전
         </button>
         <span>{page}</span>
-        <button onClick={() => setPage((prev) => prev + 1)}>다음</button>
+        <button
+          onClick={() => setPage((prev) => prev + 1)}
+          disabled={page >= lastPage}
+        >
+          다음
+        </button>
       </div>
     </>
   );
