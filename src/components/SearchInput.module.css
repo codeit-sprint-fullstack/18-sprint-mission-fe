@@ -31,3 +31,17 @@
 .input::placeholder {
   color: var(--secondary-400);
 }
+
+/* 태블릿 (744px ~ 1199px) */
+@media (max-width: 1199px) {
+  .wrapper {
+    max-width: 242px;
+  }
+}
+
+/* 모바일 (~ 743px) */
+@media (max-width: 743px) {
+  .wrapper {
+    max-width: none;
+  }
+}
