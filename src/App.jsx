@@ -31,23 +31,37 @@ function App() {
   const [orderBy, setOrderBy] = useState("recent"); // 정렬
   const [page, setPage] = useState(1); // 현재 페이지
   const [lastPage, setLastPage] = useState(1); // 마지막 페이지
+  const [keyword, setKeyword] = useState(""); // 검색어
 
   useEffect(() => {
-    fetch(`${BASE_URL}?page=${page}&pageSize=${PAGE_ITEM}&orderBy=${orderBy}`) // URL로 fetch 요청
+    let url = `${BASE_URL}?page=${page}&pageSize=${PAGE_ITEM}&orderBy=${orderBy}`;
+    if (keyword !== "") url = `${url}&keyword=${encodeURIComponent(keyword)}`;
+    fetch(url) // URL로 fetch 요청
       .then((res) => res.json()) // 응답을 json으로 변환
       .then(({ list, totalCount }) => {
         setProducts(list); // list 목록만 꺼내 저장하기
         setLastPage(Math.ceil(totalCount / PAGE_ITEM)); // 마지막 페이지 계산
       });
-  }, [orderBy, page]);
+  }, [orderBy, page, keyword]);
 
   const startPage = Math.floor((page - 1) / 5) * 5 + 1; // 첫 번째 숫자
   const pageNumbers = [0, 1, 2, 3, 4]
     .map((i) => startPage + i)
     .filter((number) => number <= lastPage);
 
+  const onSearch = (e) => {
+    e.preventDefault(); // 새로고침 막기
+    setKeyword(e.target.search.value);
+    setPage(1); // 첫 페이지로 돌아가기
+  };
+
   return (
     <>
+      <form onSubmit={onSearch}>
+        <input name="search" placeholder="검색할 상품을 입력해주세요" />
+        <button>검색</button>
+      </form>
+
       <select
         value={orderBy}
         onChange={(e) => {
