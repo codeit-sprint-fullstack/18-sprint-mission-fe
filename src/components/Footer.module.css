@@ -37,3 +37,33 @@
   width: 1.25rem;
   height: 1.25rem;
 }
+
+/* 태블릿 (744px ~ 1199px) */
+@media (max-width: 1199px) {
+  .footer {
+    padding: 32px 24px;
+  }
+}
+
+/* 모바일 (~ 743px) */
+@media (max-width: 743px) {
+  .footer {
+    flex-wrap: wrap;
+    align-content: flex-start;
+    row-gap: 24px;
+    padding: 32px 16px;
+  }
+
+  .links {
+    order: 1;
+  }
+
+  .socials {
+    order: 2;
+  }
+
+  .copyright {
+    order: 3;
+    width: 100%;
+  }
+}
