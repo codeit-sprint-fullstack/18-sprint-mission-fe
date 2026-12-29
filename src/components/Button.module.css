@@ -33,9 +33,19 @@
 .ghost {
   background-color: transparent;
   padding: 21px 15px;
+  max-height: 70px;
 
   color: var(--secondary-600);
   font-size: 1.125rem;
   font-weight: 700;
   line-height: 1.44;
+}
+
+/* 모바일 (~ 743px) */
+@media (max-width: 743px) {
+  .ghost {
+    padding: 25px 0;
+    font-size: 1rem;
+    line-height: 1.625;
+  }
 }
