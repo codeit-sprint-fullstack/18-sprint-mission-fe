@@ -16,3 +16,19 @@
   border-radius: 20px;
   background-color: coral;
 }
+
+.page-btn {
+  width: 40px;
+  height: 40px;
+  border: 1px solid #e5e7eb;
+  border-radius: 50%;
+  background-color: white;
+  color: #6b7280;
+  cursor: pointer;
+}
+
+.page-btn.active {
+  background-color: #3692ff;
+  color: white;
+  cursor: default;
+}

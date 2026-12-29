@@ -33,13 +33,20 @@ function App() {
   const [lastPage, setLastPage] = useState(1); // 마지막 페이지
 
   useEffect(() => {
-    fetch(`${BASE_URL}?page=${page}&pageSize=${PAGE_ITEM}}&orderBy=${orderBy}`) // URL로 fetch 요청
+    fetch(`${BASE_URL}?page=${page}&pageSize=${PAGE_ITEM}&orderBy=${orderBy}`) // URL로 fetch 요청
       .then((res) => res.json()) // 응답을 json으로 변환
       .then(({ list, totalCount }) => {
         setProducts(list); // list 목록만 꺼내 저장하기
         setLastPage(Math.ceil(totalCount / PAGE_ITEM)); // 마지막 페이지 계산
       });
   }, [orderBy, page]);
+
+  const startPage = Math.floor((page - 1) / 5) * 5 + 1; // 첫 번째 숫자
+  const pageNumbers = [0, 1, 2, 3, 4]
+    .map((i) => startPage + i)
+    .filter((number) => number <= lastPage);
+
+  useEffect(() => console.log(page, pageNumbers), [page, pageNumbers]);
 
   return (
     <>
@@ -67,7 +74,16 @@ function App() {
         >
           이전
         </button>
-        <span>{page}</span>
+        {pageNumbers.map((number) => (
+          <button
+            key={number}
+            className={page === number ? "page-btn active" : "page-btn"}
+            onClick={() => setPage(number)}
+            disabled={page === number}
+          >
+            {number}
+          </button>
+        ))}
         <button
           onClick={() => setPage((prev) => prev + 1)}
           disabled={page >= lastPage}
