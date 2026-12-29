@@ -8,32 +8,33 @@ import search from "../assets/search.svg";
 import "../styles/Products.css";
 
 function Products() {
-  const [postPd, setPostPd] = useState(false);
+  /* 반응형 */
+  const { isMobile, isTablet } = useBreakpoint();
+  const bestSize = isMobile ? 1 : isTablet ? 2 : 4;
+  const allSize = isMobile ? 4 : isTablet ? 6 : 10;
+  /* state */
   const [input, setInput] = useState("");
   const [keyword, setKeyword] = useState("");
   const [order, setOrder] = useState("recent");
   const [currentPage, setCurrentPage] = useState(1);
   const [prevSize, setPrevSize] = useState(allSize);
-  /* 정렬 */
-  function handleSort(value) {
-    setOrder(value);
-    setCurrentPage(1);
-  }
 
-  /* 반응형 */
-  const { isMobile, isTablet } = useBreakpoint();
-  const bestSize = isMobile ? 1 : isTablet ? 2 : 4;
-  const allSize = isMobile ? 4 : isTablet ? 6 : 10;
-
+  /* 페이지 크기가 바뀌면 1쪽으로 이동 */
   if (prevSize !== allSize) {
     setPrevSize(allSize);
     setCurrentPage(1);
   }
 
-  /* bests 베스트상품 */
+  /* 정렬 바뀌면 처음부터 */
+  function handleSort(value) {
+    setOrder(value);
+    setCurrentPage(1);
+  }
+
+  /* 베스트상품 */
   const best = useProduct({ page: 1, pageSize: bestSize, orderBy: "favorite" });
 
-  /* products 판매중상품 + dropdown + pagination */
+  /* 판매중상품 + dropdown + pagination */
   const all = useProduct({
     page: currentPage,
     pageSize: allSize,
@@ -41,7 +42,7 @@ function Products() {
     keyword,
   });
 
-  /* 페이지 */
+  /* 전체 페이지 수 */
   const totalPage = Math.ceil(all.totalCount / allSize);
 
   /* Search 실시간 검색 */
@@ -77,11 +78,7 @@ function Products() {
             />
           </div>
           {/* 상품 등록 */}
-          <button
-            type="button"
-            className="pd-post"
-            onClick={() => setPostPd(true)}
-          >
+          <button type="button" className="pd-post">
             상품 등록하기
           </button>
           {/* drop down */}
