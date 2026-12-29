@@ -32,6 +32,7 @@ function App() {
   const [page, setPage] = useState(1); // 현재 페이지
   const [lastPage, setLastPage] = useState(1); // 마지막 페이지
   const [keyword, setKeyword] = useState(""); // 검색어
+  const [bestProducts, setBestProducts] = useState([]); // 베스트 상품
 
   useEffect(() => {
     let url = `${BASE_URL}?page=${page}&pageSize=${PAGE_ITEM}&orderBy=${orderBy}`;
@@ -43,6 +44,12 @@ function App() {
         setLastPage(Math.ceil(totalCount / PAGE_ITEM)); // 마지막 페이지 계산
       });
   }, [orderBy, page, keyword]);
+
+  useEffect(() => {
+    fetch(`${BASE_URL}?page=1&pageSize=4&orderBy=favorite`)
+      .then((res) => res.json())
+      .then(({ list }) => setBestProducts(list));
+  }, []);
 
   const startPage = Math.floor((page - 1) / 5) * 5 + 1; // 첫 번째 숫자
   const pageNumbers = [0, 1, 2, 3, 4]
@@ -57,6 +64,15 @@ function App() {
 
   return (
     <>
+      <h2>베스트 상품</h2>
+
+      <ul className="items best">
+        {bestProducts.map((item) => (
+          <ProductItem key={item.id} {...item} />
+        ))}
+      </ul>
+
+      <h2>전체 상품</h2>
       <form onSubmit={onSearch}>
         <input name="search" placeholder="검색할 상품을 입력해주세요" />
         <button>검색</button>
@@ -74,9 +90,9 @@ function App() {
       </select>
 
       <ul className="items">
-        {products.map((item) => {
-          return <ProductItem key={item.id} {...item} />;
-        })}
+        {products.map((item) => (
+          <ProductItem key={item.id} {...item} />
+        ))}
       </ul>
 
       <div>
