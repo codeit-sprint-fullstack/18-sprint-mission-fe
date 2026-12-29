@@ -37,7 +37,13 @@ function App() {
 
   return (
     <>
-      <select value={orderBy} onChange={(e) => setOrderBy(e.target.value)}>
+      <select
+        value={orderBy}
+        onChange={(e) => {
+          setOrderBy(e.target.value);
+          setPage(1);
+        }}
+      >
         <option value="recent">최신 순</option>
         <option value="favorite">좋아요 순</option>
       </select>
