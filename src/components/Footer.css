@@ -3,9 +3,9 @@ footer {
 }
 
 footer .inner {
-  display: flex; /* 가로로 놓기 */
-  justify-content: space-between; /* 양 끝과 가운데로 벌리기 */
-  align-items: flex-start; /* 위쪽에 맞추기 */
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
   max-width: 120rem;
   height: 10rem; /* 160px */
   margin: 0 auto;
