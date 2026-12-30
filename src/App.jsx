@@ -47,61 +47,67 @@ function App() {
   return (
     <>
       <Header />
-      <h2>베스트 상품</h2>
+      <main className="market">
+        <section>
+          <h2 className="section-title">베스트 상품</h2>
 
-      <ul className="items best">
-        {bestProducts.map((item) => (
-          <ProductItem key={item.id} {...item} />
-        ))}
-      </ul>
+          <ul className="items best">
+            {bestProducts.map((item) => (
+              <ProductItem key={item.id} {...item} />
+            ))}
+          </ul>
+        </section>
 
-      <h2>전체 상품</h2>
-      <form onSubmit={onSearch}>
-        <input name="search" placeholder="검색할 상품을 입력해주세요" />
-        <button>검색</button>
-      </form>
+        <section>
+          <h2 className="section-title">판매 중인 상품</h2>
+          <form onSubmit={onSearch}>
+            <input name="search" placeholder="검색할 상품을 입력해주세요" />
+            <button>검색</button>
+          </form>
 
-      <select
-        value={orderBy}
-        onChange={(e) => {
-          setOrderBy(e.target.value);
-          setPage(1);
-        }}
-      >
-        <option value="recent">최신 순</option>
-        <option value="favorite">좋아요 순</option>
-      </select>
-
-      <ul className="items">
-        {products.map((item) => (
-          <ProductItem key={item.id} {...item} />
-        ))}
-      </ul>
-
-      <div>
-        <button
-          onClick={() => setPage((prev) => prev - 1)}
-          disabled={page <= 1}
-        >
-          이전
-        </button>
-        {pageNumbers.map((number) => (
-          <button
-            key={number}
-            className={page === number ? "page-btn active" : "page-btn"}
-            onClick={() => setPage(number)}
-            disabled={page === number}
+          <select
+            value={orderBy}
+            onChange={(e) => {
+              setOrderBy(e.target.value);
+              setPage(1);
+            }}
           >
-            {number}
-          </button>
-        ))}
-        <button
-          onClick={() => setPage((prev) => prev + 1)}
-          disabled={page >= lastPage}
-        >
-          다음
-        </button>
-      </div>
+            <option value="recent">최신 순</option>
+            <option value="favorite">좋아요 순</option>
+          </select>
+
+          <ul className="items">
+            {products.map((item) => (
+              <ProductItem key={item.id} {...item} />
+            ))}
+          </ul>
+
+          <div>
+            <button
+              onClick={() => setPage((prev) => prev - 1)}
+              disabled={page <= 1}
+            >
+              이전
+            </button>
+            {pageNumbers.map((number) => (
+              <button
+                key={number}
+                className={page === number ? "page-btn active" : "page-btn"}
+                onClick={() => setPage(number)}
+                disabled={page === number}
+              >
+                {number}
+              </button>
+            ))}
+            <button
+              onClick={() => setPage((prev) => prev + 1)}
+              disabled={page >= lastPage}
+            >
+              다음
+            </button>
+          </div>
+        </section>
+      </main>
       <Footer />
     </>
   );

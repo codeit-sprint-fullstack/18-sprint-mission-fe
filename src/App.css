@@ -1,8 +1,29 @@
+.market {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem; /* 두 구역 사이 40px */
+  max-width: 78rem; /* 내용 1200px + 양옆 24px씩 */
+  margin: 0 auto; /* 가운데 정렬 */
+  padding: 1.625rem 1.5rem 8.75rem; /* 위 26px, 양옆 24px, 아래 140px */
+}
+
+.section-title {
+  font-size: 1.25rem; /* 20px */
+  font-weight: 700;
+  line-height: 2rem; /* 32px */
+  color: var(--gray-900);
+}
+
 .items {
   display: grid;
-  /* 상품타입별, 반응형사이즈별로 반복되는 열 숫자가 다르게 설정하는 방법*/
-  grid-template-columns: repeat(3, 1fr);
-  grid-gap: 10px;
+  grid-template-columns: repeat(5, 1fr); /* 전체 상품 5열 */
+  gap: 2.5rem 1.5rem; /* 줄 사이 40px, 열 사이 24px */
+  margin-top: 1.5rem; /* 제목 줄 아래 24px */
+}
+
+.items.best {
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 1rem; /* 제목 아래 16px */
 }
 
 .page-btn {
@@ -19,8 +40,4 @@
   background-color: #3692ff;
   color: white;
   cursor: default;
-}
-
-.items.best {
-  grid-template-columns: repeat(4, 1fr);
 }
