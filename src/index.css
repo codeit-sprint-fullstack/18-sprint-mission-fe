@@ -1,0 +1,45 @@
+@import "./reset.css";
+@import "./palette.css";
+
+:root {
+  --page-side: 12.5rem; /* 양옆 여백 200px */
+}
+
+@media (max-width: 1199px) {
+  :root {
+    --page-side: 1.5rem; /* 24px */
+  }
+}
+
+@media (max-width: 743px) {
+  :root {
+    --page-side: 1rem; /* 16px */
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Pretendard", sans-serif;
+  color: var(--gray-700);
+  background-color: #fcfcfc;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+}
