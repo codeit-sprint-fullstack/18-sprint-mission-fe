@@ -104,3 +104,49 @@
     column-gap: 0.625rem; /* 10px */
   }
 }
+
+/* 모바일 */
+@media (max-width: 743px) {
+  .market {
+    gap: 1.5rem; /* 24px */
+    padding: 1.0625rem 1rem 8.4375rem; /* 위 17px, 양옆 16px, 아래 135px */
+  }
+
+  .toolbar {
+    flex-wrap: wrap; /* 자리가 없으면 다음 줄로 */
+    gap: 0.5rem 0.875rem; /* 줄 사이 8px, 옆 사이 14px */
+  }
+
+  .btn-register {
+    margin-left: auto; /* 오른쪽 끝으로 밀기 */
+  }
+
+  .search {
+    order: 1; /* 둘째 줄로 보내기 */
+    width: calc(100% - 3.5rem); /* 정렬 버튼 42px + 사이 14px 빼기 */
+    margin-left: 0;
+  }
+
+  .sort {
+    order: 1; /* 둘째 줄로 보내기 */
+    width: 2.625rem; /* 42px */
+    padding: 0;
+    background-image: url("./assets/ic_sort.svg");
+    background-position: center;
+    color: transparent; /* 글자를 숨기고 아이콘만 */
+  }
+
+  .sort option {
+    color: var(--gray-800); /* 펼친 목록의 글자는 보이게 */
+  }
+
+  .items {
+    grid-template-columns: repeat(2, 1fr); /* 전체 2열 */
+    gap: 2rem 0.5rem; /* 줄 사이 32px, 열 사이 8px */
+    margin-top: 1rem;
+  }
+
+  .items.best {
+    grid-template-columns: repeat(1, 1fr); /* 베스트 1열 */
+  }
+}

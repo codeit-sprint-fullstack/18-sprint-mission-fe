@@ -11,6 +11,12 @@
   }
 }
 
+@media (max-width: 743px) {
+  :root {
+    --page-side: 1rem; /* 16px */
+  }
+}
+
 *,
 *::before,
 *::after {

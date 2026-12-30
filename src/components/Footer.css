@@ -31,3 +31,17 @@ footer .inner {
   width: 1.25rem; /* 20px */
   height: 1.25rem;
 }
+
+/* 모바일 */
+@media (max-width: 743px) {
+  footer .inner {
+    flex-wrap: wrap;
+    align-content: flex-start; /* 두 줄을 위쪽에 모으기 */
+    row-gap: 1.5rem; /* 두 줄 사이 24px */
+  }
+
+  .copyright {
+    order: 1; /* 링크와 SNS 뒤로 보내기 */
+    width: 100%; /* 한 줄을 혼자 차지하기 */
+  }
+}
