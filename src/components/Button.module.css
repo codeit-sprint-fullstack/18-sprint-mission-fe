@@ -1,0 +1,51 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  max-height: 42px;
+}
+
+.primary {
+  background-color: var(--primary-100);
+  padding: 12px 23px;
+  border-radius: 8px;
+
+  color: var(--secondary-100);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.primary:hover:not(:disabled) {
+  background-color: var(--primary-200);
+}
+
+.primary:active:not(:disabled) {
+  background-color: var(--primary-300);
+}
+
+.primary:disabled {
+  background-color: var(--secondary-400);
+}
+
+.ghost {
+  background-color: transparent;
+  padding: 21px 15px;
+  max-height: 70px;
+
+  color: var(--secondary-600);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.44;
+}
+
+/* 모바일 (~ 743px) */
+@media (max-width: 743px) {
+  .ghost {
+    padding: 25px 0;
+    font-size: 1rem;
+    line-height: 1.625;
+  }
+}
