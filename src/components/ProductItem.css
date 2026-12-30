@@ -1,0 +1,43 @@
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem; /* 이미지와 글자 사이 16px */
+}
+
+.item-img {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 1rem; /* 16px */
+  background-color: var(--gray-50);
+  object-fit: cover; /* 사진을 찌그러뜨리지 않고 채우기 */
+}
+
+.item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem; /* 글자끼리 6px */
+}
+
+.item-name {
+  font-size: 0.875rem; /* 14px */
+  font-weight: 500;
+  line-height: 1.5rem; /* 24px */
+  color: var(--gray-800);
+}
+
+.item-price {
+  font-size: 1rem; /* 16px */
+  font-weight: 700;
+  line-height: 1.625rem; /* 26px */
+  color: var(--gray-800);
+}
+
+.item-favorite {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem; /* 하트와 숫자 사이 4px */
+  font-size: 0.75rem; /* 12px */
+  font-weight: 500;
+  line-height: 1.125rem; /* 18px */
+  color: var(--gray-600);
+}

@@ -1,20 +1,8 @@
 .items {
-  background-color: wheat;
   display: grid;
   /* 상품타입별, 반응형사이즈별로 반복되는 열 숫자가 다르게 설정하는 방법*/
   grid-template-columns: repeat(3, 1fr);
   grid-gap: 10px;
-}
-
-.item {
-  list-style: none;
-}
-
-.item-img {
-  width: 100%;
-  aspect-ratio: 1;
-  border-radius: 20px;
-  background-color: coral;
 }
 
 .page-btn {
