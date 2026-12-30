@@ -63,6 +63,12 @@ npm run dev
 
 중고마켓 페이지 (React, Vite, [판다마켓 API](https://panda-market-api.vercel.app/docs/))
 
+### 화면
+
+| PC (1920px) | 태블릿 (744px) | 모바일 (375px) |
+| :---------: | :------------: | :------------: |
+| <img src="./screenshots/pc.png" alt="PC 화면. 베스트 상품 4개, 전체 상품 10개" width="480" /> | <img src="./screenshots/tablet.png" alt="태블릿 화면. 베스트 상품 2개, 전체 상품 6개" width="240" /> | <img src="./screenshots/mobile.png" alt="모바일 화면. 베스트 상품 1개, 전체 상품 4개" width="140" /> |
+
 ### 기본
 
 - [x] React 사용
