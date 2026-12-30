@@ -1,0 +1,31 @@
+.pagination-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+}
+
+.page-btn {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--gray-200);
+  background-color: #ffffff;
+  border-radius: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.page-btn.selected {
+  background-color: var(--primary);
+  color: var(--secondary-100);
+}
+
+.page-btn.hidden {
+  visibility: hidden;
+}
+
+.arrow-img {
+  width: 16px;
+  height: 16px;
+}

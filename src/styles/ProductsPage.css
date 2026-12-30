@@ -1,0 +1,102 @@
+.best-products {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 26px;
+}
+
+.title {
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 32px;
+  letter-spacing: 0;
+  vertical-align: middle;
+  color: var(--secondary-900);
+}
+
+.best-products .best-products-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.selling-products {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin: 40px 0;
+}
+
+.selling-products .selling-products-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.selling-products .selling-products-header .search-inputs {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.selling-products .products-list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.products-message {
+  padding: 80px 0;
+  text-align: center;
+  color: var(--gray-600);
+}
+
+/* 태블릿 */
+@media (max-width: 1199px) {
+  .best-products .best-products-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .selling-products .products-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* 모바일 */
+@media (max-width: 743px) {
+  .best-products .best-products-list {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+
+  .selling-products .selling-products-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto 42px;
+    gap: 8px 14px;
+  }
+
+  .selling-products .selling-products-header .search-inputs {
+    display: contents;
+  }
+
+  .selling-products-header .primary-btn {
+    grid-column: span 2;
+    margin-right: 20px; /* 이미지처럼 오른쪽을 띄우는 값 */
+  }
+
+  .selling-products-header .search-input-container {
+    order: 1;
+    grid-column: span 2;
+    width: 100%;
+  }
+
+  .selling-products-header .dropdown {
+    order: 1;
+  }
+
+  .selling-products .products-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
