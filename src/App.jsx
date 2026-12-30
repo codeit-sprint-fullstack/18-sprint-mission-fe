@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import "./App.css";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import ProductItem from "./components/ProductItem";
+import "./App.css";
+import search from "./assets/ic_search.svg";
 
 const BASE_URL = "https://panda-market-api.vercel.app/products";
 
@@ -50,7 +51,6 @@ function App() {
       <main className="market">
         <section>
           <h2 className="section-title">베스트 상품</h2>
-
           <ul className="items best">
             {bestProducts.map((item) => (
               <ProductItem key={item.id} {...item} />
@@ -59,22 +59,35 @@ function App() {
         </section>
 
         <section>
-          <h2 className="section-title">판매 중인 상품</h2>
-          <form onSubmit={onSearch}>
-            <input name="search" placeholder="검색할 상품을 입력해주세요" />
-            <button>검색</button>
-          </form>
+          <div className="toolbar">
+            <h2 className="section-title">판매 중인 상품</h2>
 
-          <select
-            value={orderBy}
-            onChange={(e) => {
-              setOrderBy(e.target.value);
-              setPage(1);
-            }}
-          >
-            <option value="recent">최신 순</option>
-            <option value="favorite">좋아요 순</option>
-          </select>
+            <form className="search" onSubmit={onSearch}>
+              <img src={search} alt="검색아이콘" />
+              <input
+                name="search"
+                placeholder="검색할 상품을 입력해주세요"
+                aria-label="상품 검색"
+              />
+            </form>
+
+            <a href="/registration" className="btn btn-register">
+              상품 등록하기
+            </a>
+
+            <select
+              className="sort"
+              aria-label="정렬 기준"
+              value={orderBy}
+              onChange={(e) => {
+                setOrderBy(e.target.value);
+                setPage(1);
+              }}
+            >
+              <option value="recent">최신순</option>
+              <option value="favorite">좋아요순</option>
+            </select>
+          </div>
 
           <ul className="items">
             {products.map((item) => (
