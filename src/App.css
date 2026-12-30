@@ -84,6 +84,12 @@
   margin-top: 1rem; /* 제목 아래 16px */
 }
 
+.message {
+  padding: 5rem 0;
+  text-align: center;
+  color: var(--gray-500);
+}
+
 /* 태블릿 */
 @media (max-width: 1199px) {
   .market {

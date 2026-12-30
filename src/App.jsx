@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
-import ProductItem from "./components/ProductItem";
+import ProductSection from "./components/ProductSection";
 import Pagination from "./components/Pagination";
 
 import "./App.css";
@@ -18,22 +18,42 @@ function App() {
   const [lastPage, setLastPage] = useState(1); // 마지막 페이지
   const [keyword, setKeyword] = useState(""); // 검색어
   const [bestProducts, setBestProducts] = useState([]); // 베스트 상품
+  const [status, setStatus] = useState("loading"); // 상태
+  const [bestStatus, setBestStatus] = useState("loading");
 
   useEffect(() => {
     let url = `${BASE_URL}?page=${page}&pageSize=${PAGE_ITEM}&orderBy=${orderBy}`;
     if (keyword !== "") url = `${url}&keyword=${encodeURIComponent(keyword)}`;
     fetch(url) // URL로 fetch 요청
-      .then((res) => res.json()) // 응답을 json으로 변환
+      .then((res) => {
+        if (!res.ok) throw new Error(`상품요청실패 ${res.status}`);
+        return res.json(); // 응답을 json으로 변환
+      })
       .then(({ list, totalCount }) => {
         setProducts(list); // list 목록만 꺼내 저장하기
         setLastPage(Math.ceil(totalCount / PAGE_ITEM)); // 마지막 페이지 계산
+        setStatus("success");
+      })
+      .catch((e) => {
+        setStatus("error");
+        console.error(e);
       });
-  }, [orderBy, page, keyword]);
+  }, [orderBy, page, keyword, setStatus]);
 
   useEffect(() => {
     fetch(`${BASE_URL}?page=1&pageSize=4&orderBy=favorite`)
-      .then((res) => res.json())
-      .then(({ list }) => setBestProducts(list));
+      .then((res) => {
+        if (!res.ok) throw new Error(`베스트 상품요청실패 ${res.status}`);
+        return res.json();
+      })
+      .then(({ list }) => {
+        setBestProducts(list);
+        setBestStatus("success");
+      })
+      .catch((e) => {
+        console.error("베스트 상품조회 오류", e);
+        setBestStatus("error");
+      });
   }, []);
 
   const onSearch = (e) => {
@@ -48,11 +68,7 @@ function App() {
       <main className="market">
         <section>
           <h2 className="section-title">베스트 상품</h2>
-          <ul className="items best">
-            {bestProducts.map((item) => (
-              <ProductItem key={item.id} {...item} />
-            ))}
-          </ul>
+          <ProductSection status={bestStatus} products={bestProducts} isBest />
         </section>
 
         <section>
@@ -86,12 +102,7 @@ function App() {
             </select>
           </div>
 
-          <ul className="items">
-            {products.map((item) => (
-              <ProductItem key={item.id} {...item} />
-            ))}
-          </ul>
-
+          <ProductSection status={status} products={products} />
           <Pagination page={page} setPage={setPage} lastPage={lastPage} />
         </section>
       </main>
