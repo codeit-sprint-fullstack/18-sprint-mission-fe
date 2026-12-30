@@ -2,14 +2,18 @@
   display: flex;
   flex-direction: column;
   gap: 1rem; /* 이미지와 글자 사이 16px */
+  min-width: 0;
+  /*  글자가 길어져도 카드 너비를 넓히지 않도록.
+  => grid 안에 들어간 칸은 기본값이 min-width: auto라서 줄바꿈이 안 되는 긴 글자가 있으면 칸이 그 길이만큼 넓어진다.
+  그걸 막기 위해 min-width: 0을 준다. */
 }
 
 .item-img {
   width: 100%;
   aspect-ratio: 1;
   border-radius: 1rem; /* 16px */
-  background-color: var(--gray-50);
-  object-fit: cover; /* 사진을 찌그러뜨리지 않고 채우기 */
+  background-color: var(--gray-100);
+  object-fit: cover;
 }
 
 .item-info {
@@ -23,6 +27,9 @@
   font-weight: 500;
   line-height: 1.5rem; /* 24px */
   color: var(--gray-800);
+  white-space: nowrap; /* 줄바꿈하지 않기 */
+  overflow: hidden; /* 넘친 글자 숨기기 */
+  text-overflow: ellipsis; /* 숨긴 자리에 … 표시 */
 }
 
 .item-price {
