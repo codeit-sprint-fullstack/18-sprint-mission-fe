@@ -5,21 +5,31 @@ import ProductSection from "./components/ProductSection";
 import Pagination from "./components/Pagination";
 
 import useProducts from "./hooks/useProducts";
+import useDevice from "./hooks/useDevice";
 
 import "./App.css";
 import search from "./assets/ic_search.svg";
 
-const PAGE_ITEM = 10;
+const PAGE_SIZE = { pc: 10, tablet: 6, mobile: 4 }; // 전체 상품 개수
+const BEST_SIZE = { pc: 4, tablet: 2, mobile: 1 }; // 베스트 상품 개수
 
 function App() {
   const [orderBy, setOrderBy] = useState("recent"); // 정렬
   const [page, setPage] = useState(1); // 현재 페이지
   const [keyword, setKeyword] = useState(""); // 검색어
 
+  const device = useDevice(); // 디바이스종류
+  const [prevDevice, setPrevDevice] = useState(device); // 바로 전의 화면 크기
+  if (prevDevice !== device) {
+    const firstIndex = (page - 1) * PAGE_SIZE[prevDevice]; // 보던 첫 상품 앞에 있는 상품 수
+    setPrevDevice(device); // 지금 크기를 「전」으로 기억해 두기
+    setPage(Math.floor(firstIndex / PAGE_SIZE[device]) + 1); // 그 상품이 있는 새 페이지
+  }
+
   // 일반상품데이터
   const { products, lastPage, status } = useProducts({
     page,
-    pageSize: PAGE_ITEM,
+    pageSize: PAGE_SIZE[device],
     orderBy,
     keyword,
   });
@@ -27,7 +37,7 @@ function App() {
   // 베스트상품데이터
   const { products: bestProducts, status: bestStatus } = useProducts({
     page: 1,
-    pageSize: 4,
+    pageSize: BEST_SIZE[device],
     orderBy: "favorite",
   });
 
