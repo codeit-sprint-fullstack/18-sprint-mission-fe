@@ -83,19 +83,3 @@
   grid-template-columns: repeat(4, 1fr);
   margin-top: 1rem; /* 제목 아래 16px */
 }
-
-.page-btn {
-  width: 40px;
-  height: 40px;
-  border: 1px solid #e5e7eb;
-  border-radius: 50%;
-  background-color: white;
-  color: #6b7280;
-  cursor: pointer;
-}
-
-.page-btn.active {
-  background-color: #3692ff;
-  color: white;
-  cursor: default;
-}

@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import ProductItem from "./components/ProductItem";
+import Pagination from "./components/Pagination";
+
 import "./App.css";
 import search from "./assets/ic_search.svg";
 
@@ -33,11 +35,6 @@ function App() {
       .then((res) => res.json())
       .then(({ list }) => setBestProducts(list));
   }, []);
-
-  const startPage = Math.floor((page - 1) / 5) * 5 + 1; // 첫 번째 숫자
-  const pageNumbers = [0, 1, 2, 3, 4]
-    .map((i) => startPage + i)
-    .filter((number) => number <= lastPage);
 
   const onSearch = (e) => {
     e.preventDefault(); // 새로고침 막기
@@ -95,30 +92,7 @@ function App() {
             ))}
           </ul>
 
-          <div>
-            <button
-              onClick={() => setPage((prev) => prev - 1)}
-              disabled={page <= 1}
-            >
-              이전
-            </button>
-            {pageNumbers.map((number) => (
-              <button
-                key={number}
-                className={page === number ? "page-btn active" : "page-btn"}
-                onClick={() => setPage(number)}
-                disabled={page === number}
-              >
-                {number}
-              </button>
-            ))}
-            <button
-              onClick={() => setPage((prev) => prev + 1)}
-              disabled={page >= lastPage}
-            >
-              다음
-            </button>
-          </div>
+          <Pagination page={page} setPage={setPage} lastPage={lastPage} />
         </section>
       </main>
       <Footer />
