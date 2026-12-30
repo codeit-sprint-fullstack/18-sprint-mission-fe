@@ -76,7 +76,8 @@ function App() {
             <h2 className="section-title">판매 중인 상품</h2>
 
             <form className="search" onSubmit={onSearch}>
-              <img src={search} alt="검색아이콘" />
+              <img src={search} alt="" />
+
               <input
                 name="search"
                 placeholder="검색할 상품을 입력해주세요"
