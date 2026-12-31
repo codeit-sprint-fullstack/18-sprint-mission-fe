@@ -1,0 +1,53 @@
+/* 히어로 */
+.landing .hero {
+  background-color: #cfe5ff;
+}
+
+.landing .hero .inner {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 0.5rem; /* 8px */
+  max-width: 120rem; /* 1920px */
+  height: 33.7rem; /* 540px */
+  margin: 0 auto;
+}
+
+.landing .hero-text {
+  width: 22.3rem; /* 357px */
+  margin-bottom: 6.3rem; /* 101px */
+}
+
+.landing h1 {
+  font-size: 2.5rem; /* 40px */
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.landing .btn-items {
+  height: 3.5rem; /* 56px */
+  margin-top: 2rem; /* 32px */
+  border-radius: 2.5rem; /* 40px */
+  font-size: 1.25rem; /* 20px */
+}
+
+.landing .hero-img {
+  width: 46.6rem; /* 746px */
+  max-width: 100%; /* 화면보다 넓어지지 않기 */
+}
+
+/* 태블릿, 모바일: 글자 아래에 그림 */
+@media (max-width: 1199px) {
+  .landing .hero .inner {
+    flex-direction: column;
+    align-items: center;
+    height: auto;
+    padding: 3rem var(--page-side) 0;
+  }
+
+  .landing .hero-text {
+    max-width: 100%;
+    margin-bottom: 3rem;
+    text-align: center;
+  }
+}
