@@ -13,10 +13,8 @@ import "./App.css";
 import search from "@/assets/ic_search.svg";
 
 const PAGE_SIZE = { pc: 10, tablet: 6, mobile: 4 }; // 전체 상품 개수
-const BEST_SIZE = { pc: 4, tablet: 2, mobile: 1 }; // 베스트 상품 개수
 
 function App() {
-  const [orderBy, setOrderBy] = useState("recent"); // 정렬
   const [page, setPage] = useState(1); // 현재 페이지
   const [keyword, setKeyword] = useState(""); // 검색어
 
@@ -28,19 +26,11 @@ function App() {
     setPage(Math.floor(firstIndex / PAGE_SIZE[device]) + 1); // 그 상품이 있는 새 페이지
   }
 
-  // 일반상품데이터
+  // 상품데이터
   const { products, lastPage, status } = useProducts({
     page,
     pageSize: PAGE_SIZE[device],
-    orderBy,
     keyword,
-  });
-
-  // 베스트상품데이터
-  const { products: bestProducts, status: bestStatus } = useProducts({
-    page: 1,
-    pageSize: BEST_SIZE[device],
-    orderBy: "favorite",
   });
 
   const onSearch = (e) => {
@@ -53,11 +43,6 @@ function App() {
     <>
       <Header />
       <main className="market">
-        <section>
-          <h2 className="section-title">베스트 상품</h2>
-          <ProductSection status={bestStatus} products={bestProducts} isBest />
-        </section>
-
         <section>
           <div className="toolbar">
             <h2 className="section-title">판매 중인 상품</h2>
@@ -75,19 +60,6 @@ function App() {
             <Link to="/registration" className="btn btn-register">
               상품 등록하기
             </Link>
-
-            <select
-              className="sort"
-              aria-label="정렬 기준"
-              value={orderBy}
-              onChange={(e) => {
-                setOrderBy(e.target.value);
-                setPage(1);
-              }}
-            >
-              <option value="recent">최신순</option>
-              <option value="favorite">좋아요순</option>
-            </select>
           </div>
 
           <ProductSection status={status} products={products} />

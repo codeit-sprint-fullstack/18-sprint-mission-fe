@@ -13,7 +13,8 @@
   aspect-ratio: 1;
   border-radius: 1rem; /* 16px */
   background-color: var(--gray-100);
-  object-fit: cover;
+  object-fit: contain;
+  padding: 15%;
 }
 
 .item-info {
@@ -37,14 +38,4 @@
   font-weight: 700;
   line-height: 1.625rem; /* 26px */
   color: var(--gray-800);
-}
-
-.item-favorite {
-  display: flex;
-  align-items: center;
-  gap: 0.25rem; /* 하트와 숫자 사이 4px */
-  font-size: 0.75rem; /* 12px */
-  font-weight: 500;
-  line-height: 1.125rem; /* 18px */
-  color: var(--gray-600);
 }

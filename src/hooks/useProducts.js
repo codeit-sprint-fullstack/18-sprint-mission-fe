@@ -2,14 +2,14 @@ import { useEffect, useState } from "react";
 
 const BASE_URL = "https://panda-market-api.vercel.app/products";
 
-function useProducts({ page, pageSize, orderBy, keyword = "" }) {
+function useProducts({ page, pageSize, keyword = "" }) {
   const [products, setProducts] = useState([]);
   const [lastPage, setLastPage] = useState(1);
   const [status, setStatus] = useState("loading");
 
   useEffect(() => {
     let ignore = false;
-    let url = `${BASE_URL}?page=${page}&pageSize=${pageSize}&orderBy=${orderBy}`;
+    let url = `${BASE_URL}?page=${page}&pageSize=${pageSize}&orderBy=recent`;
     if (keyword !== "") url = `${url}&keyword=${encodeURIComponent(keyword)}`;
     fetch(url) // URL로 fetch 요청
       .then((res) => {
@@ -32,7 +32,7 @@ function useProducts({ page, pageSize, orderBy, keyword = "" }) {
       // 새로운 요청이 시작되면 이전의 요청은 무시된다.
       ignore = true;
     };
-  }, [orderBy, page, keyword, pageSize]);
+  }, [page, keyword, pageSize]);
 
   return { products, lastPage, status }; // 상품데이터, 마지막페이지, 상태
 }

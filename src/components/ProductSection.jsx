@@ -1,6 +1,6 @@
 import ProductItem from "./ProductItem";
 
-function ProductSection({ status, products, isBest }) {
+function ProductSection({ status, products }) {
   if (status === "loading") {
     return <p className="message">상품을 불러오는 중이에요.</p>;
   }
@@ -16,7 +16,7 @@ function ProductSection({ status, products, isBest }) {
   }
 
   return (
-    <ul className={isBest ? "items best" : "items"}>
+    <ul className="items">
       {products.map((item) => (
         <ProductItem key={item.id} {...item} />
       ))}
