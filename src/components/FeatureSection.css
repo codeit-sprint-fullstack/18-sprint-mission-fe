@@ -4,7 +4,8 @@
   align-items: center;
   gap: 4rem; /* 64px */
   max-width: 61.7rem; /* 988px */
-  margin: 8.625rem auto; /* 위아래 138px */
+  margin: 0 auto;
+  padding: 8.625rem 0; /* 위아래 138px */
 }
 
 .feature-img {
