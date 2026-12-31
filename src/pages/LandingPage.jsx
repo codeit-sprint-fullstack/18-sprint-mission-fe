@@ -20,7 +20,7 @@ function LandingPage() {
           <div className="inner">
             <div className="hero-text">
               <h1>
-                일상의 모든 물건을
+                일상의 모든 물건을{" "}
                 <br />
                 거래해 보세요
               </h1>
@@ -36,7 +36,7 @@ function LandingPage() {
           label="Hot item"
           title={
             <>
-              인기 상품을
+              인기 상품을{" "}
               <br />
               확인해 보세요
             </>
@@ -54,7 +54,7 @@ function LandingPage() {
           label="Search"
           title={
             <>
-              구매를 원하는
+              구매를 원하는{" "}
               <br />
               상품을 검색하세요
             </>
@@ -73,7 +73,7 @@ function LandingPage() {
           label="Register"
           title={
             <>
-              판매를 원하는
+              판매를 원하는{" "}
               <br />
               상품을 등록하세요
             </>
