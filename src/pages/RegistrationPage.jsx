@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router";
 
 import { BASE_URL } from "@/hooks/useProducts";
 
@@ -8,6 +9,8 @@ import Footer from "@/components/Footer";
 import "./RegistrationPage.css";
 
 function RegistrationPage() {
+  const navigate = useNavigate();
+
   const [name, setName] = useState(""); // 상품명
   const [description, setDescription] = useState(""); // 상품 소개
   const [price, setPrice] = useState(""); // 판매가격
@@ -34,7 +37,12 @@ function RegistrationPage() {
        */
       if (!res.ok) throw new Error(`상품등록실패 ${res.status}`);
       const product = await res.json(); // 등록한 상품
-      console.log(product);
+
+      /**
+       * Link컴포넌트: 사용자가 누르면 화면전환
+       * navigate(path): 코드가 이동시킨다.
+       */
+      navigate(`/items/${product.id}`);
     } catch (err) {
       console.error(err);
       alert("상품을 등록하지 못했어요. 입력한 내용을 확인해 주세요.");
