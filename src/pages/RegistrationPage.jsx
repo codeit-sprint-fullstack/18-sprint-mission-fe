@@ -16,6 +16,8 @@ function RegistrationPage() {
   const [price, setPrice] = useState(""); // 판매가격
   const [tagInput, setTagInput] = useState(""); // 태그입력
 
+  const [isPriceFocused, setIsPriceFocused] = useState(false); // 판매가격 칸에 커서가 있는지
+
   const onSubmit = async (e) => {
     e.preventDefault(); // 새로고침 막기
 
@@ -83,8 +85,14 @@ function RegistrationPage() {
             <input
               id="price"
               placeholder="판매 가격을 입력해주세요"
-              value={price}
-              onChange={(e) => setPrice(e.target.value)}
+              value={
+                isPriceFocused || price === ""
+                  ? price
+                  : Number(price).toLocaleString("ko-KR")
+              }
+              onFocus={() => setIsPriceFocused(true)}
+              onBlur={() => setIsPriceFocused(false)}
+              onChange={(e) => setPrice(e.target.value.replace(/[^0-9]/g, ""))}
             />
           </div>
 
