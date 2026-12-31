@@ -15,6 +15,7 @@ function RegistrationPage() {
   const [description, setDescription] = useState(""); // 상품 소개
   const [price, setPrice] = useState(""); // 판매가격
   const [tagInput, setTagInput] = useState(""); // 태그입력
+  const [tags, setTags] = useState([]); // 칩으로 쌓인 태그 목록
 
   const [isPriceFocused, setIsPriceFocused] = useState(false); // 판매가격 칸에 커서가 있는지
   const [isSubmitting, setIsSubmitting] = useState(false); // 서버로 보내는 중인지
@@ -24,7 +25,23 @@ function RegistrationPage() {
     name.trim() !== "" &&
     description.trim() !== "" &&
     price !== "" &&
-    tagInput.trim() !== "";
+    tags.length > 0;
+
+  // 태그 칸에서 Enter를 누르면 칩으로 쌓기
+  const onTagKeyDown = (e) => {
+    if (e.key !== "Enter") return;
+    e.preventDefault(); // Enter로 폼이 제출되는 것 막기
+    if (e.nativeEvent.isComposing) return; // 한글을 조합하는 중이면 건너뛰기
+
+    const tag = tagInput.trim();
+    if (tag === "" || tags.includes(tag)) return; // 빈 값, 이미 있는 태그는 넣지 않기
+    setTags([...tags, tag]); // 기존 목록 뒤에 새 태그 붙이기
+    setTagInput("");
+  };
+
+  const removeTag = (target) => {
+    setTags(tags.filter((tag) => tag !== target)); // 지울 태그만 빼고 남기기
+  };
 
   const onSubmit = async (e) => {
     e.preventDefault(); // 새로고침 막기
@@ -34,12 +51,7 @@ function RegistrationPage() {
       const res = await fetch(BASE_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name,
-          description,
-          price,
-          tags: tagInput === "" ? [] : [tagInput],
-        }),
+        body: JSON.stringify({ name, description, price, tags }),
       });
 
       /**
@@ -119,7 +131,24 @@ function RegistrationPage() {
               placeholder="태그를 입력해주세요"
               value={tagInput}
               onChange={(e) => setTagInput(e.target.value)}
+              onKeyDown={onTagKeyDown}
             />
+            {tags.length > 0 && (
+              <ul className="tag-list">
+                {tags.map((tag) => (
+                  <li key={tag} className="tag-chip">
+                    #{tag}
+                    <button
+                      type="button" // form 제출방지
+                      aria-label={`${tag} 태그 삭제`}
+                      onClick={() => removeTag(tag)}
+                    >
+                      ✕
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         </form>
       </main>
