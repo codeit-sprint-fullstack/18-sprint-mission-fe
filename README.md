@@ -102,6 +102,14 @@ npm run dev
 - 백엔드 저장소 PR: https://github.com/codeit-sprint-fullstack/18-sprint-mission-be/pull/1
 - API 배포 주소: https://eunjeong-sprint-be.onrender.com (무료 서버라 첫 응답이 늦을 수 있습니다)
 
+### 화면
+
+상품 등록 페이지 (`/registration`)
+
+| PC (1920px) | 태블릿 (744px) | 모바일 (375px) |
+| :---------: | :------------: | :------------: |
+| <img src="./screenshots/sprint5-pc.png" alt="PC 상품 등록 화면. 입력칸 4개와 태그 칩 2개" width="480" /> | <img src="./screenshots/sprint5-tablet.png" alt="태블릿 상품 등록 화면" width="240" /> | <img src="./screenshots/sprint5-mobile.png" alt="모바일 상품 등록 화면" width="140" /> |
+
 ### 기본
 
 랜딩 페이지
@@ -141,3 +149,4 @@ npm run dev
 - [x] import 경로를 절대경로(`@` = `src`)로 변경
 - [x] 페이지·화면 크기 계산을 커스텀 hook `usePage`로 분리
 - [x] 랜딩 페이지의 기능 소개 구역을 `FeatureSection` 컴포넌트로 묶음
+- [x] 랜딩 페이지를 태블릿·모바일 디자인에 맞춤
