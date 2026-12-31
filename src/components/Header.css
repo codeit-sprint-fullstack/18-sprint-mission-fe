@@ -35,3 +35,29 @@ header .inner {
   height: 3rem;
   border-radius: 0.5rem;
 }
+
+.nav-link {
+  flex-shrink: 0;
+  margin-left: 2rem;
+  margin-right: auto; /* 로그인을 오른쪽 끝으로 밀기 */
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--gray-600);
+}
+
+/* 지금 주소가 /items일 때 */
+.nav-link.active {
+  color: var(--blue-100);
+}
+
+@media (max-width: 743px) {
+  .nav-link {
+    margin-left: 1rem;
+    font-size: 1rem;
+  }
+
+  .btn-login {
+    width: 5.5rem; /* 88px */
+    height: 2.625rem; /* 42px */
+  }
+}
