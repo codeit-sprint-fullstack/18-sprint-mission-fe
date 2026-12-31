@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router";
 
 import { BASE_URL } from "@/hooks/useProducts";
+import useProductValidation from "@/hooks/useProductValidation";
 
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -20,6 +21,13 @@ function RegistrationPage() {
   const [isPriceFocused, setIsPriceFocused] = useState(false); // 판매가격 칸에 커서가 있는지
   const [isSubmitting, setIsSubmitting] = useState(false); // 서버로 보내는 중인지
 
+  const { errors, isValid, touch } = useProductValidation({
+    name,
+    description,
+    price,
+    tagInput,
+  });
+
   // 네 칸이 모두 채워졌는지
   const isFilled =
     name.trim() !== "" &&
@@ -29,9 +37,10 @@ function RegistrationPage() {
 
   // 태그 칸에서 Enter를 누르면 칩으로 쌓기
   const onTagKeyDown = (e) => {
-    if (e.key !== "Enter") return;
+    if (e.key !== "Enter") return; // 1. Enter 일때만 동작하기
     e.preventDefault(); // Enter로 폼이 제출되는 것 막기
     if (e.nativeEvent.isComposing) return; // 한글을 조합하는 중이면 건너뛰기
+    if (errors.tagInput !== "") return; // 5글자가 넘으면 쌓지 않기
 
     const tag = tagInput.trim();
     if (tag === "" || tags.includes(tag)) return; // 빈 값, 이미 있는 태그는 넣지 않기
@@ -82,7 +91,7 @@ function RegistrationPage() {
             <h1>상품 등록하기</h1>
             <button
               className="btn btn-submit"
-              disabled={!isFilled || isSubmitting}
+              disabled={!isFilled || !isValid || isSubmitting}
             >
               등록
             </button>
@@ -95,7 +104,10 @@ function RegistrationPage() {
               placeholder="상품명을 입력해주세요"
               value={name}
               onChange={(e) => setName(e.target.value)}
+              className={errors.name ? "invalid" : ""}
+              onBlur={() => touch("name")}
             />
+            {errors.name && <p className="error-message">{errors.name}</p>}
           </div>
 
           <div className="field">
@@ -105,7 +117,12 @@ function RegistrationPage() {
               placeholder="상품 소개를 입력해주세요"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
+              className={errors.description ? "invalid" : ""}
+              onBlur={() => touch("description")}
             />
+            {errors.description && (
+              <p className="error-message">{errors.description}</p>
+            )}
           </div>
 
           <div className="field">
@@ -119,9 +136,14 @@ function RegistrationPage() {
                   : Number(price).toLocaleString("ko-KR")
               }
               onFocus={() => setIsPriceFocused(true)}
-              onBlur={() => setIsPriceFocused(false)}
+              onBlur={() => {
+                setIsPriceFocused(false);
+                touch("price");
+              }}
               onChange={(e) => setPrice(e.target.value.replace(/[^0-9]/g, ""))}
+              className={errors.price ? "invalid" : ""}
             />
+            {errors.price && <p className="error-message">{errors.price}</p>}
           </div>
 
           <div className="field">
@@ -132,7 +154,11 @@ function RegistrationPage() {
               value={tagInput}
               onChange={(e) => setTagInput(e.target.value)}
               onKeyDown={onTagKeyDown}
+              className={errors.tagInput ? "invalid" : ""}
             />
+            {errors.tagInput && (
+              <p className="error-message">{errors.tagInput}</p>
+            )}
             {tags.length > 0 && (
               <ul className="tag-list">
                 {tags.map((tag) => (
