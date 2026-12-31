@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-const BASE_URL = "https://eunjeong-sprint-be.onrender.com/products";
+export const BASE_URL = "https://eunjeong-sprint-be.onrender.com/products";
 
 function useProducts({ page, pageSize, keyword = "" }) {
   const [products, setProducts] = useState([]);

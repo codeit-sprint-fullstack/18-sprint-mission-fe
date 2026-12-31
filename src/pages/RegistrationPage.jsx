@@ -1,5 +1,7 @@
 import { useState } from "react";
 
+import { BASE_URL } from "@/hooks/useProducts";
+
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
@@ -11,11 +13,38 @@ function RegistrationPage() {
   const [price, setPrice] = useState(""); // 판매가격
   const [tagInput, setTagInput] = useState(""); // 태그입력
 
+  const onSubmit = async (e) => {
+    e.preventDefault(); // 새로고침 막기
+
+    try {
+      const res = await fetch(BASE_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name,
+          description,
+          price,
+          tags: tagInput === "" ? [] : [tagInput],
+        }),
+      });
+
+      /**
+       * res.status(201).json(product)
+       * res.status 200~299 => res.ok = true, 그 밖의 상태코드(res.status) 는 res.ok = false로 브라우저가 정한다.
+       */
+      if (!res.ok) throw new Error(`상품등록실패 ${res.status}`);
+      const product = await res.json(); // 등록한 상품
+      console.log(product);
+    } catch (err) {
+      console.error(err);
+      alert("상품을 등록하지 못했어요. 입력한 내용을 확인해 주세요.");
+    }
+  };
   return (
     <>
       <Header />
       <main>
-        <form className="registration">
+        <form className="registration" onSubmit={onSubmit}>
           <div className="registration-head">
             <h1>상품 등록하기</h1>
             <button className="btn btn-submit">등록</button>
