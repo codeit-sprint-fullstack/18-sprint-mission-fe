@@ -27,6 +27,10 @@
   cursor: pointer;
 }
 
+.btn-submit:disabled {
+  background-color: var(--gray-400);
+  cursor: default;
+}
 /* 라벨 + 입력칸 한 묶음 */
 .field {
   display: flex;

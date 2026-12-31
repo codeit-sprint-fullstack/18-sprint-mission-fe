@@ -17,9 +17,18 @@ function RegistrationPage() {
   const [tagInput, setTagInput] = useState(""); // 태그입력
 
   const [isPriceFocused, setIsPriceFocused] = useState(false); // 판매가격 칸에 커서가 있는지
+  const [isSubmitting, setIsSubmitting] = useState(false); // 서버로 보내는 중인지
+
+  // 네 칸이 모두 채워졌는지
+  const isFilled =
+    name.trim() !== "" &&
+    description.trim() !== "" &&
+    price !== "" &&
+    tagInput.trim() !== "";
 
   const onSubmit = async (e) => {
     e.preventDefault(); // 새로고침 막기
+    setIsSubmitting(true);
 
     try {
       const res = await fetch(BASE_URL, {
@@ -48,6 +57,8 @@ function RegistrationPage() {
     } catch (err) {
       console.error(err);
       alert("상품을 등록하지 못했어요. 입력한 내용을 확인해 주세요.");
+    } finally {
+      setIsSubmitting(false);
     }
   };
   return (
@@ -57,7 +68,12 @@ function RegistrationPage() {
         <form className="registration" onSubmit={onSubmit}>
           <div className="registration-head">
             <h1>상품 등록하기</h1>
-            <button className="btn btn-submit">등록</button>
+            <button
+              className="btn btn-submit"
+              disabled={!isFilled || isSubmitting}
+            >
+              등록
+            </button>
           </div>
 
           <div className="field">
