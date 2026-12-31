@@ -1,6 +1,8 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Routes, Route } from "react-router";
+
+import RegistrationPage from "@/pages/RegistrationPage";
 import "./index.css";
 
 import App from "./App";
@@ -12,7 +14,7 @@ createRoot(document.getElementById("root")).render(
       <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route path="/items" element={<App />} />
-        <Route path="/registration" element={<h1>상품 등록</h1>} />
+        <Route path="/registration" element={<RegistrationPage />} />
       </Routes>
     </BrowserRouter>
   </StrictMode>,
