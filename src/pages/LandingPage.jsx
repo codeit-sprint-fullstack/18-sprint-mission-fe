@@ -9,6 +9,7 @@ import hero from "@/assets/landing/hero.png";
 import feature1 from "@/assets/landing/feature1.png";
 import feature2 from "@/assets/landing/feature2.png";
 import feature3 from "@/assets/landing/feature3.png";
+import banner from "@/assets/landing/banner.png";
 
 function LandingPage() {
   return (
@@ -85,6 +86,18 @@ function LandingPage() {
             </>
           }
         />
+        <section className="banner">
+          <div className="inner">
+            <div className="banner-text">
+              <h2>
+                믿을 수 있는
+                <br />
+                판다마켓 중고 거래
+              </h2>
+            </div>
+            <img src={banner} alt="" className="banner-img" />
+          </div>
+        </section>
       </main>
       <Footer />
     </>
