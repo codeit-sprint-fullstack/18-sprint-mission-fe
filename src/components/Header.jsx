@@ -1,16 +1,18 @@
-import logo from "../assets/logo.png";
+import { Link } from "react-router";
+
 import "./Header.css";
+import logo from "../assets/logo.png";
 
 function Header() {
   return (
     <header>
       <div className="inner">
-        <a href="/" className="logo">
+        <Link to="/" className="logo">
           <img src={logo} alt="판다마켓" />
-        </a>
-        <a href="/login" className="btn btn-login">
+        </Link>
+        <Link to="/login" className="btn btn-login">
           로그인
-        </a>
+        </Link>
       </div>
     </header>
   );

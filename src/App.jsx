@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { Link } from "react-router";
+
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import ProductSection from "./components/ProductSection";
@@ -70,9 +72,9 @@ function App() {
               />
             </form>
 
-            <a href="/registration" className="btn btn-register">
+            <Link to="/registration" className="btn btn-register">
               상품 등록하기
-            </a>
+            </Link>
 
             <select
               className="sort"
