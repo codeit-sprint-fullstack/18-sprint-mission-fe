@@ -1,0 +1,37 @@
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 0.25rem; /* 4px */
+  margin-top: 2.6875rem; /* 43px */
+}
+
+.page-btn {
+  width: 2.5rem; /* 40px */
+  height: 2.5rem;
+  border: 1px solid var(--gray-200);
+  border-radius: 50%;
+  background-color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--gray-500);
+  cursor: pointer;
+}
+
+.page-btn.active {
+  border: none;
+  background-color: #2f80ed; /* 피그마의 현재 페이지 색 */
+  color: var(--gray-50);
+  cursor: default;
+}
+
+.page-arrow {
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.page-arrow:disabled {
+  opacity: 0.4; /* 누를 수 없을 때 흐리게 */
+  cursor: default;
+}

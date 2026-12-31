@@ -1,0 +1,47 @@
+footer {
+  background-color: var(--gray-900); /* 배경 */
+}
+
+footer .inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  max-width: 120rem;
+  height: 10rem; /* 160px */
+  margin: 0 auto;
+  padding: 2rem var(--page-side) 0; /* 위 32px, 양옆은 헤더와 같은 여백 */
+}
+
+.copyright {
+  color: var(--gray-400);
+}
+
+.footer-links {
+  display: flex;
+  gap: 1.875rem; /* 30px */
+  color: var(--gray-200);
+}
+
+.sns {
+  display: flex;
+  gap: 0.75rem; /* 12px */
+}
+
+.sns img {
+  width: 1.25rem; /* 20px */
+  height: 1.25rem;
+}
+
+/* 모바일 */
+@media (max-width: 743px) {
+  footer .inner {
+    flex-wrap: wrap;
+    align-content: flex-start; /* 두 줄을 위쪽에 모으기 */
+    row-gap: 1.5rem; /* 두 줄 사이 24px */
+  }
+
+  .copyright {
+    order: 1; /* 링크와 SNS 뒤로 보내기 */
+    width: 100%; /* 한 줄을 혼자 차지하기 */
+  }
+}

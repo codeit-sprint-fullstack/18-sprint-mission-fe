@@ -1,0 +1,63 @@
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: #fff;
+  border-bottom: 1px solid #dfdfdf;
+}
+
+header .inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 120rem;
+  height: 4.3rem;
+  margin: 0 auto;
+  padding: 0 var(--page-side);
+}
+
+.logo img {
+  width: 9.5rem; /* 로고 크기 */
+}
+
+.btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--blue-100);
+  color: #fff;
+  font-weight: 600;
+}
+
+.btn-login {
+  flex-shrink: 0;
+  width: 8rem;
+  height: 3rem;
+  border-radius: 0.5rem;
+}
+
+.nav-link {
+  flex-shrink: 0;
+  margin-left: 2rem;
+  margin-right: auto; /* 로그인을 오른쪽 끝으로 밀기 */
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--gray-600);
+}
+
+/* 지금 주소가 /items일 때 */
+.nav-link.active {
+  color: var(--blue-100);
+}
+
+@media (max-width: 743px) {
+  .nav-link {
+    margin-left: 1rem;
+    font-size: 1rem;
+  }
+
+  .btn-login {
+    width: 5.5rem; /* 88px */
+    height: 2.625rem; /* 42px */
+  }
+}
