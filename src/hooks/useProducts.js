@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-const BASE_URL = "https://panda-market-api.vercel.app/products";
+const BASE_URL = "https://eunjeong-sprint-be.onrender.com/products";
 
 function useProducts({ page, pageSize, keyword = "" }) {
   const [products, setProducts] = useState([]);
@@ -9,7 +9,8 @@ function useProducts({ page, pageSize, keyword = "" }) {
 
   useEffect(() => {
     let ignore = false;
-    let url = `${BASE_URL}?page=${page}&pageSize=${pageSize}&orderBy=recent`;
+    const offset = (page - 1) * pageSize; // 앞에서 건너뛸 상품 수
+    let url = `${BASE_URL}?offset=${offset}&limit=${pageSize}`;
     if (keyword !== "") url = `${url}&keyword=${encodeURIComponent(keyword)}`;
     fetch(url) // URL로 fetch 요청
       .then((res) => {
