@@ -1,16 +1,16 @@
 import { useState } from "react";
 import { Link } from "react-router";
 
-import Header from "./components/Header";
-import Footer from "./components/Footer";
-import ProductSection from "./components/ProductSection";
-import Pagination from "./components/Pagination";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import ProductSection from "@/components/ProductSection";
+import Pagination from "@/components/Pagination";
 
-import useProducts from "./hooks/useProducts";
-import useDevice from "./hooks/useDevice";
+import useProducts from "@/hooks/useProducts";
+import useDevice from "@/hooks/useDevice";
 
 import "./App.css";
-import search from "./assets/ic_search.svg";
+import search from "@/assets/ic_search.svg";
 
 const PAGE_SIZE = { pc: 10, tablet: 6, mobile: 4 }; // 전체 상품 개수
 const BEST_SIZE = { pc: 4, tablet: 2, mobile: 1 }; // 베스트 상품 개수

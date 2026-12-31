@@ -1,10 +1,10 @@
 import { Link } from "react-router";
 
-import Header from "../components/Header";
-import Footer from "../components/Footer";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 
 import "./LandingPage.css";
-import hero from "../assets/landing/hero.png";
+import hero from "@/assets/landing/hero.png";
 
 function LandingPage() {
   return (

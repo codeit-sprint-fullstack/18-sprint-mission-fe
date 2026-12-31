@@ -1,7 +1,7 @@
 import { Link, NavLink } from "react-router";
 
 import "./Header.css";
-import logo from "../assets/logo.png";
+import logo from "@/assets/logo.png";
 
 function Header() {
   return (

@@ -1,6 +1,6 @@
 import "./Pagination.css";
-import prevIcon from "../assets/btn_prev.svg";
-import nextIcon from "../assets/btn_next.svg";
+import prevIcon from "@/assets/btn_prev.svg";
+import nextIcon from "@/assets/btn_next.svg";
 
 function Pagination({ page, setPage, lastPage }) {
   const startPage = Math.floor((page - 1) / 5) * 5 + 1; // 첫 번째 숫자

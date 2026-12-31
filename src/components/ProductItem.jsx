@@ -1,5 +1,5 @@
 import { useState } from "react";
-import heart from "../assets/ic_heart.svg";
+import heart from "@/assets/ic_heart.svg";
 import "./ProductItem.css";
 
 function ProductItem({ name, images, favoriteCount, price }) {
